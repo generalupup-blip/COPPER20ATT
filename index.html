@@ -1133,9 +1133,8 @@
             <div class="config-section">
                 <p class="config-section-label">📱 Redes Sociais</p>
                 <div class="config-field">
-                    <label>Número do WhatsApp (link)</label>
-                    <input type="text" id="cfgWhatsappLink" placeholder="https://wa.me/5519997390834">
-                    <small style="font-size:10px;color:var(--text-muted)">Formato: https://wa.me/55DDNUMERO</small>
+                    <label>Destino do WhatsApp</label>
+                    <small style="font-size:10px;color:var(--text-muted)">Protegido no Firebase. O número não fica no HTML e não pode ser alterado por este painel.</small>
                 </div>
                 <div class="config-field"><label>Título WhatsApp</label><input type="text" id="cfgWhatsappTitle"></div>
                 <div class="config-field"><label>Subtítulo WhatsApp</label><input type="text" id="cfgWhatsappSubtitle"></div>
@@ -1667,16 +1666,60 @@ if ('serviceWorker' in navigator) {
 (function() {
     'use strict';
 
-    var WHATSAPP_NUMBER = '5519997390834';
-    var WHATSAPP_DEFAULT = 'https://wa.me/' + WHATSAPP_NUMBER;
+    function stripWhatsAppConfig(data) {
+        if (data && typeof data === 'object') {
+            delete data.whatsappLink;
+            delete data.whatsappNumber;
+            delete data.whatsapp;
+        }
+        return data;
+    }
 
-    function normalizeWhatsAppLink(link) {
-        var num = String(link == null ? '' : link).replace(/\D/g, '');
-        if (!num || num === '5500000000000' || num.length < 10) return WHATSAPP_DEFAULT;
+    function normalizeWhatsAppNumber(value) {
+        var num = String(value == null ? '' : value).replace(/\D/g, '');
         if ((num.length === 10 || num.length === 11) && num.indexOf('55') !== 0) num = '55' + num;
-        if (num === WHATSAPP_NUMBER || num.slice(-13) === WHATSAPP_NUMBER) return WHATSAPP_DEFAULT;
-        if (num.length >= 12 && num.length <= 15) return 'https://wa.me/' + num;
-        return WHATSAPP_DEFAULT;
+        return num.length >= 12 && num.length <= 15 ? num : '';
+    }
+
+    function loadWhatsAppNumber() {
+        if (whatsappNumber) return Promise.resolve(whatsappNumber);
+        if (whatsappPromise) return whatsappPromise;
+        if (!fbReady || !fbWhatsappDocRef) {
+            return Promise.reject(new Error('Firebase ainda não está pronto.'));
+        }
+        whatsappPromise = fbWhatsappDocRef.get().then(function(snap) {
+            var data = snap.exists ? (snap.data() || {}) : {};
+            var number = normalizeWhatsAppNumber(data.number);
+            if (!number) throw new Error('Destino do WhatsApp não configurado no Firebase.');
+            whatsappNumber = number;
+            return number;
+        }).catch(function(err) {
+            whatsappPromise = null;
+            throw err;
+        });
+        return whatsappPromise;
+    }
+
+    function openWhatsApp(message) {
+        var popup = null;
+        try {
+            popup = window.open('about:blank', '_blank');
+            if (popup) popup.opener = null;
+        } catch (e) {}
+        return loadWhatsAppNumber().then(function(number) {
+            var url = 'https://wa.me/' + number;
+            if (message) url += '?text=' + encodeURIComponent(message);
+            if (popup && !popup.closed) popup.location.href = url;
+            else window.location.assign(url);
+            return true;
+        }).catch(function(err) {
+            if (popup && !popup.closed) {
+                try { popup.close(); } catch (e) {}
+            }
+            console.warn('Erro ao abrir WhatsApp:', err);
+            showToast('Não foi possível abrir o WhatsApp. Verifique sua conexão e tente novamente.', 'error');
+            return false;
+        });
     }
 
     var CART_KEY = 'respectPharmaCart';
@@ -1691,6 +1734,8 @@ if ('serviceWorker' in navigator) {
     var FB_DOC_ID = 'store';
     var FB_IMG_COLLECTION = 'respectPharma_images';
     var FB_REVIEWS_COLLECTION = 'respectPharma_reviews';
+    var FB_PRIVATE_COLLECTION = 'respectPharma_private';
+    var FB_WHATSAPP_DOC_ID = 'whatsapp';
 
     var IMG_MAX_SIZE = 900;
     var IMG_QUALITY = 0.85;
@@ -1723,7 +1768,7 @@ if ('serviceWorker' in navigator) {
         freightTitle:'Tabela de Fretes',freightSubtitle:'Valores de entrega',
         rulesTitle:'Regras de Envio',rulesSubtitle:'Como funciona',
         trackingUrl:'https://conecta.log.br/rastreio',trackingTitle:'Rastreie seu Pedido',trackingSubtitle:'Consulte pelo seu CPF',
-        whatsappLink:WHATSAPP_DEFAULT,whatsappTitle:'WhatsApp',whatsappSubtitle:'Solicite um orçamento',
+        whatsappTitle:'WhatsApp',whatsappSubtitle:'Solicite um orçamento',
         telegramLink:'https://t.me/David10151',telegramTitle:'Telegram',telegramSubtitle:'@David10151',
         zoomBannerText:'Toque na foto do produto para ampliar a imagem',
         warningBannerText:'ALGUMAS MARCAS FABRICAM PRODUTOS TANTO EM AMPOLA QUANTO EM BUJÃO. AS IMAGENS SÃO ILUSTRATIVAS.',
@@ -1781,6 +1826,9 @@ if ('serviceWorker' in navigator) {
     var pendingImageUploads = {};
 
     var fbApp = null, fbDb = null, fbDocRef = null, fbAuth = null;
+    var fbWhatsappDocRef = null;
+    var whatsappNumber = '';
+    var whatsappPromise = null;
     var fbReady = false;
     var unsubscribeSnapshot = null;
     var lastRemoteJson = '';
@@ -2099,6 +2147,7 @@ if ('serviceWorker' in navigator) {
             else fbApp = firebase.app();
             fbDb = firebase.firestore();
             fbDocRef = fbDb.collection(FB_COLLECTION).doc(FB_DOC_ID);
+            fbWhatsappDocRef = fbDb.collection(FB_PRIVATE_COLLECTION).doc(FB_WHATSAPP_DOC_ID);
             if (firebase.auth) fbAuth = firebase.auth();
             fbReady = true;
             return true;
@@ -2172,8 +2221,7 @@ if ('serviceWorker' in navigator) {
 
     function pushConfigToFirestore() {
         if (!fbReady || !fbDocRef) return Promise.resolve(false);
-        var data = deepClone(config);
-        data.whatsappLink = normalizeWhatsAppLink(data.whatsappLink);
+        var data = stripWhatsAppConfig(deepClone(config));
         data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
         setSyncStatus('saving');
         return fbDocRef.set(data, { merge: false }).then(function() {
@@ -2196,7 +2244,7 @@ if ('serviceWorker' in navigator) {
         if (!Array.isArray(merged.products)) merged.products = [];
         if (!Array.isArray(merged.notifProductIds)) merged.notifProductIds = [];
         if (!Array.isArray(merged.coupons)) merged.coupons = [];
-        merged.whatsappLink = normalizeWhatsAppLink(merged.whatsappLink);
+        stripWhatsAppConfig(merged);
         if (!merged.systemVersion) merged.systemVersion = '1';
         return merged;
     }
@@ -2206,7 +2254,7 @@ if ('serviceWorker' in navigator) {
         unsubscribeSnapshot = fbDocRef.onSnapshot({ includeMetadataChanges: true }, function(snap) {
             if (!snap.exists) return;
             if (snap.metadata && snap.metadata.hasPendingWrites) return;
-            var remote = snap.data() || {};
+            var remote = stripWhatsAppConfig(snap.data() || {});
             delete remote.updatedAt;
             var json;
             try { json = JSON.stringify(remote); } catch (e) { return; }
@@ -2248,16 +2296,16 @@ if ('serviceWorker' in navigator) {
             } else {
                 loaded = deepClone(DEFAULT_CONFIG);
             }
-            loaded.whatsappLink = normalizeWhatsAppLink(loaded.whatsappLink);
+            stripWhatsAppConfig(loaded);
         } catch (e) {
             loaded = deepClone(DEFAULT_CONFIG);
         }
-        return loaded;
+        return stripWhatsAppConfig(loaded);
     }
 
     function saveConfigLocal() {
         try {
-            localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
+            localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(stripWhatsAppConfig(deepClone(config))));
             return true;
         } catch (e) {
             showToast('Erro ao salvar localmente (armazenamento cheio?).', 'error');
@@ -3350,9 +3398,7 @@ if ('serviceWorker' in navigator) {
         var price = getEffectivePrice(p);
         var promoTag = isOnPromo(p) ? ' [PROMOÇÃO]' : '';
         var msg = 'Olá! Tenho interesse no produto' + promoTag + ': ' + p.name + ' (' + p.brand + ') - ' + formatBRL(price);
-        var base = normalizeWhatsAppLink(config.whatsappLink);
-        var sep = base.indexOf('?') !== -1 ? '&' : '?';
-        openExternalUrl(base + sep + 'text=' + encodeURIComponent(msg));
+        openWhatsApp(msg);
     }
 
     // ⭐ COMPARTILHAR PRODUTO
@@ -3841,22 +3887,31 @@ if ('serviceWorker' in navigator) {
         lines.push('');
         lines.push('⏳ Aguardando confirmação do pedido!');
 
-        var base = normalizeWhatsAppLink(config.whatsappLink);
-        var sep = base.indexOf('?') !== -1 ? '&' : '?';
-        openExternalUrl(base + sep + 'text=' + encodeURIComponent(lines.join('\n')));
-
-        setTimeout(function() {
-            cart = [];
-            saveCart();
-            updateCartBadge();
-            appliedCoupon = null;
-            var ci = document.getElementById('coCouponInput');
-            var cf = document.getElementById('coCouponFeedback');
-            if (ci) ci.value = '';
-            if (cf) { cf.textContent = ''; cf.className = 'coupon-feedback'; }
-            closeCheckoutModal();
-            showToast('Pedido enviado! Obrigado 💙', 'success');
-        }, 600);
+        var submitBtn = document.getElementById('checkoutSubmitBtn');
+        var originalSubmitHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Abrindo WhatsApp…';
+        openWhatsApp(lines.join('\n')).then(function(opened) {
+            if (!opened) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalSubmitHtml;
+                return;
+            }
+            setTimeout(function() {
+                cart = [];
+                saveCart();
+                updateCartBadge();
+                appliedCoupon = null;
+                var ci = document.getElementById('coCouponInput');
+                var cf = document.getElementById('coCouponFeedback');
+                if (ci) ci.value = '';
+                if (cf) { cf.textContent = ''; cf.className = 'coupon-feedback'; }
+                closeCheckoutModal();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalSubmitHtml;
+                showToast('Pedido enviado! Obrigado 💙', 'success');
+            }, 600);
+        });
     }
 
     function openPromoModal() { renderPromoModal(); document.getElementById('promoModalOverlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
@@ -4405,7 +4460,6 @@ if ('serviceWorker' in navigator) {
         set('cfgTrackingUrl', config.trackingUrl);
         set('cfgTrackingTitle', config.trackingTitle);
         set('cfgTrackingSubtitle', config.trackingSubtitle);
-        set('cfgWhatsappLink', config.whatsappLink);
         set('cfgWhatsappTitle', config.whatsappTitle);
         set('cfgWhatsappSubtitle', config.whatsappSubtitle);
         set('cfgTelegramLink', config.telegramLink);
@@ -4487,7 +4541,6 @@ if ('serviceWorker' in navigator) {
             trackingUrl: get('cfgTrackingUrl').trim() || DEFAULT_CONFIG.trackingUrl,
             trackingTitle: get('cfgTrackingTitle').trim() || 'Rastreie seu Pedido',
             trackingSubtitle: get('cfgTrackingSubtitle').trim() || 'Consulte pelo seu CPF',
-            whatsappLink: normalizeWhatsAppLink(get('cfgWhatsappLink').trim()),
             whatsappTitle: get('cfgWhatsappTitle').trim() || 'WhatsApp',
             whatsappSubtitle: get('cfgWhatsappSubtitle').trim() || 'Solicite um orçamento',
             telegramLink: get('cfgTelegramLink').trim() || DEFAULT_CONFIG.telegramLink,
@@ -4575,7 +4628,7 @@ if ('serviceWorker' in navigator) {
         if (isCloudRef(prev.logoUrl) && !usedImageIds[getCloudId(prev.logoUrl)]) toDelete.push(getCloudId(prev.logoUrl));
         if (isCloudRef(prev.heroLogoUrl) && !usedImageIds[getCloudId(prev.heroLogoUrl)]) toDelete.push(getCloudId(prev.heroLogoUrl));
         newConfig.systemVersion = String(Date.now());
-        newConfig.whatsappLink = normalizeWhatsAppLink(newConfig.whatsappLink);
+        stripWhatsAppConfig(newConfig);
         config = newConfig;
         if (!saveConfigLocal()) { config = prev; return; }
         setLocalSysVersion(newConfig.systemVersion);
@@ -5196,10 +5249,7 @@ if ('serviceWorker' in navigator) {
                                 doc.setTextColor(WHITE[0], WHITE[1], WHITE[2]);
                                 doc.setFont('helvetica', 'normal');
                                 doc.setFontSize(11);
-                                var waLink = String(config.whatsappLink || '');
-                                var waNum = waLink.replace(/[^\d]/g, '');
-                                if (waNum) waNum = '+' + waNum;
-                                doc.text(waNum || waLink, 40, 130);
+                                doc.text('Faça seu pedido pelo botão WhatsApp do site.', 40, 130);
 
                                 doc.setFillColor(DARK2[0], DARK2[1], DARK2[2]);
                                 doc.roundedRect(30, 150, W - 60, 30, 3, 3, 'F');
@@ -5738,7 +5788,7 @@ if ('serviceWorker' in navigator) {
 
         document.getElementById('notifBtn').addEventListener('click', function() { openNotifModal(); });
         document.getElementById('whatsappBtn').addEventListener('click', function() {
-            openExternalUrl(normalizeWhatsAppLink(config.whatsappLink));
+            openWhatsApp('');
         });
         document.getElementById('cfgLogoPreview').addEventListener('click', function() {
             var url = document.getElementById('cfgLogoUrl').value.trim();
@@ -5887,6 +5937,7 @@ if ('serviceWorker' in navigator) {
         });
 
         if (initFirebase()) {
+            loadWhatsAppNumber().catch(function() {});
             if (fbAuth) {
                 fbAuth.onAuthStateChanged(function(user) {
                     currentAuthUser = user || null;
@@ -5895,7 +5946,7 @@ if ('serviceWorker' in navigator) {
             }
             fbDocRef.get().then(function(snap) {
                 if (snap.exists) {
-                    var remote = snap.data() || {};
+                    var remote = stripWhatsAppConfig(snap.data() || {});
                     delete remote.updatedAt;
                     try { lastRemoteJson = JSON.stringify(remote); } catch (e) {}
                     suppressPush = true;
@@ -5968,7 +6019,7 @@ if ('serviceWorker' in navigator) {
         moveCategory: moveCategory,
         parseBRNumber: parseBRNumber,
         formatBRNumberForInput: formatBRNumberForInput,
-        normalizeWhatsAppLink: normalizeWhatsAppLink,
+        openWhatsApp: openWhatsApp,
         openExternalUrl: openExternalUrl,
         toggleTheme: toggleTheme,
         applyTheme: applyTheme,
