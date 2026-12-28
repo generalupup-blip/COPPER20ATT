@@ -72,12 +72,6 @@
         .notification-icon{width:14px;height:14px;animation:bounce 2s infinite}
         @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
-        /* ⭐ BOTÃO DE FEEDBACKS */
-        .feedback-btn{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:var(--radius-sm);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fbbf24;cursor:pointer;transition:all var(--transition);flex-shrink:0;-webkit-tap-highlight-color:transparent;font-family:var(--font);font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-        .feedback-btn:hover{background:rgba(251,191,36,.22);transform:scale(1.03);box-shadow:0 0 20px rgba(251,191,36,.25)}
-        .feedback-btn:active{transform:scale(.95)}
-        .feedback-btn svg{width:16px;height:16px;flex-shrink:0}
-
         /* ⭐ BOTÃO DE FAVORITOS (HEADER) */
         .favorites-btn{position:relative;width:38px;height:38px;border-radius:var(--radius-sm);background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.45);color:#ef4444;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0;-webkit-tap-highlight-color:transparent;padding:0}
         .favorites-btn:hover{background:rgba(239,68,68,.22);transform:scale(1.05);box-shadow:0 0 20px rgba(239,68,68,.3)}
@@ -475,55 +469,6 @@
         .promo-empty-desc{font-size:12.5px;color:var(--text-muted);line-height:1.55;max-width:320px;margin:0 auto}
         .promo-footer-note{margin-top:16px;padding:12px 14px;border-radius:var(--radius-sm);background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.25);font-size:11.5px;color:var(--text-secondary);line-height:1.55;display:flex;align-items:flex-start;gap:8px}
 
-        /* ⭐ FEEDBACK MODAL */
-        .feedback-modal-overlay{position:fixed;inset:0;z-index:266;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
-        .feedback-modal-overlay.active{opacity:1;pointer-events:auto}
-        .feedback-modal{width:100%;max-width:560px;background:linear-gradient(160deg,#0a1322 0%,#100c05 100%);border:1px solid rgba(251,191,36,.4);border-radius:var(--radius-lg);position:relative;overflow:hidden;transform:scale(.94) translateY(12px);transition:transform .3s cubic-bezier(.32,.72,0,1);box-shadow:0 28px 90px rgba(0,0,0,.9);max-height:calc(100vh - 32px);display:flex;flex-direction:column}
-        .feedback-modal-overlay.active .feedback-modal{transform:scale(1) translateY(0)}
-        .feedback-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,#fbbf24,#f59e0b,#fbbf24);opacity:.9}
-        .feedback-modal-header{display:flex;align-items:center;gap:12px;padding:18px 20px 14px;border-bottom:1px solid rgba(251,191,36,.2);position:relative;z-index:2;flex-shrink:0}
-        .feedback-modal-header-icon{width:46px;height:46px;border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.15));border:1px solid rgba(251,191,36,.5);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 0 20px rgba(251,191,36,.25)}
-        .feedback-modal-header-text{flex:1;min-width:0}
-        .feedback-modal-title{font-size:17px;font-weight:900;color:#fbbf24;line-height:1.2;letter-spacing:-.02em}
-        .feedback-modal-subtitle{font-size:11px;color:var(--text-secondary);margin-top:3px;font-weight:500;letter-spacing:-.01em}
-        .feedback-modal-close{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border-color);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);font-size:15px;line-height:1;flex-shrink:0}
-        .feedback-modal-close:hover{background:rgba(239,68,68,.25);color:#ef4444;border-color:rgba(239,68,68,.5);transform:rotate(90deg)}
-        .feedback-modal-body{flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
-
-        .feedback-card{padding:12px;border-radius:var(--radius-sm);background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.25);display:flex;flex-direction:column;gap:10px;transition:all var(--transition)}
-        .feedback-card:hover{border-color:rgba(251,191,36,.5)}
-        .feedback-card-head{display:flex;align-items:center;gap:10px}
-        .feedback-card-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;background:rgba(0,0,0,.4);border:1px solid rgba(251,191,36,.35)}
-        .feedback-card-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-        .feedback-card-brand{font-size:9.5px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
-        .feedback-card-name{font-size:13px;font-weight:800;color:var(--text-primary);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-        .feedback-card-stats{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
-        .feedback-card-avg{font-size:14px;font-weight:900;color:#fbbf24}
-        .feedback-card-stars{font-size:13px;color:#fbbf24;letter-spacing:1px}
-        .feedback-card-stars .off{color:rgba(255,255,255,.2)}
-        html[data-theme="light"] .feedback-card-stars .off{color:rgba(15,23,42,.2)}
-        .feedback-card-count{font-size:10.5px;color:var(--text-muted)}
-        .feedback-card-price{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex-shrink:0}
-        .feedback-card-old{font-size:9.5px;color:var(--text-muted);text-decoration:line-through}
-        .feedback-card-new{font-size:15px;font-weight:900;color:#fbbf24;letter-spacing:-.02em;white-space:nowrap}
-        .feedback-card-reviews{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(251,191,36,.15)}
-        html[data-theme="light"] .feedback-card-reviews{background:rgba(15,23,42,.03)}
-        .feedback-review{padding:6px 0;border-bottom:1px dashed rgba(251,191,36,.15)}
-        .feedback-review:last-child{border-bottom:none;padding-bottom:0}
-        .feedback-review:first-child{padding-top:0}
-        .feedback-review-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
-        .feedback-review-name{font-size:11.5px;font-weight:700;color:var(--text-primary)}
-        .feedback-review-stars{font-size:11px;color:#fbbf24;letter-spacing:1px}
-        .feedback-review-stars .off{color:rgba(255,255,255,.2)}
-        html[data-theme="light"] .feedback-review-stars .off{color:rgba(15,23,42,.2)}
-        .feedback-review-comment{font-size:11.5px;color:var(--text-secondary);line-height:1.5;word-break:break-word}
-        .feedback-more{font-size:10.5px;color:var(--text-muted);text-align:center;font-style:italic;padding-top:4px}
-        .feedback-card-actions{display:flex;gap:8px}
-        .feedback-buy-btn{flex:1;padding:10px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#25d366,#1da851);color:#04120a;border:none;font-size:12px;font-weight:800;font-family:var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--transition);letter-spacing:-.01em}
-        .feedback-buy-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(37,211,102,.4)}
-        .feedback-buy-btn:active{transform:scale(.97)}
-        .feedback-loading{padding:40px 20px;text-align:center;font-size:12.5px;color:var(--text-muted)}
-
         .cart-overlay{position:fixed;inset:0;z-index:270;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
         .cart-overlay.active{opacity:1;pointer-events:auto}
         .cart-modal{width:100%;max-width:500px;background:linear-gradient(160deg,#0a1322 0%,#051018 100%);border:1px solid rgba(37,211,102,.35);border-radius:var(--radius-lg);position:relative;overflow:hidden;transform:scale(.94) translateY(12px);transition:transform .3s cubic-bezier(.32,.72,0,1);box-shadow:0 28px 90px rgba(0,0,0,.9);max-height:calc(100vh - 32px);display:flex;flex-direction:column}
@@ -670,7 +615,6 @@
         html[data-theme="light"] .cart-modal,
         html[data-theme="light"] .checkout-modal,
         html[data-theme="light"] .promo-modal,
-        html[data-theme="light"] .feedback-modal,
         html[data-theme="light"] .info-modal,
         html[data-theme="light"] .favorites-modal,
         html[data-theme="light"] .pdf-modal-card{
@@ -708,57 +652,11 @@
         html[data-theme="light"] .cart-modal-close,
         html[data-theme="light"] .checkout-modal-close,
         html[data-theme="light"] .promo-modal-close,
-        html[data-theme="light"] .feedback-modal-close,
         html[data-theme="light"] .favorites-modal-close,
         html[data-theme="light"] .product-modal-close{background:rgba(15,23,42,.06);color:#475569}
         html[data-theme="light"] .age-gate-modal{background:#ffffff;border-color:rgba(220,38,38,.5)}
         html[data-theme="light"] .age-gate-title{color:#dc2626}
         html[data-theme="light"] .category-sort-bar{background:rgba(49,200,255,.06)}
-        html[data-theme="light"] .feedback-card{background:rgba(251,191,36,.08)}
-
-        .product-reviews{border-top:1px solid var(--border-color);padding-top:12px;margin-top:2px}
-        .reviews-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-        .reviews-avg{font-size:22px;font-weight:900;color:#fbbf24;line-height:1}
-        .reviews-stars{font-size:16px;letter-spacing:2px;color:#fbbf24;line-height:1}
-        .reviews-stars .off{color:rgba(255,255,255,.2)}
-        html[data-theme="light"] .reviews-stars .off{color:rgba(15,23,42,.2)}
-        .reviews-count{font-size:11px;color:var(--text-muted)}
-        .reviews-toggle-btn{margin-left:auto;padding:6px 12px;border-radius:20px;background:var(--accent-glow);border:1px solid var(--border-color-strong);color:var(--accent);font-size:11px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all var(--transition)}
-        .reviews-toggle-btn:hover{background:rgba(49,200,255,.2)}
-        .reviews-body{margin-top:12px;display:none}
-        .reviews-body.open{display:block}
-        .reviews-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;margin-bottom:10px;padding-right:2px}
-        .review-item{padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--border-color)}
-        html[data-theme="light"] .review-item{background:rgba(15,23,42,.03)}
-        .review-item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
-        .review-item-name{font-size:12px;font-weight:700;color:var(--text-primary)}
-        .review-item-stars{font-size:12px;color:#fbbf24;letter-spacing:1px}
-        .review-item-stars .off{color:rgba(255,255,255,.2)}
-        html[data-theme="light"] .review-item-stars .off{color:rgba(15,23,42,.2)}
-        .review-item-date{font-size:9.5px;color:var(--text-muted)}
-        .review-item-comment{font-size:12px;color:var(--text-secondary);line-height:1.5;word-break:break-word;margin-top:4px}
-        .reviews-empty{padding:14px;text-align:center;font-size:12px;color:var(--text-muted);font-style:italic}
-        .reviews-loading{padding:14px;text-align:center;font-size:12px;color:var(--text-muted)}
-        .reviews-add-btn{width:100%;padding:10px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1a1a;font-size:12px;font-weight:800;font-family:var(--font);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--transition)}
-        .reviews-add-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(245,158,11,.35)}
-        .reviews-form{display:none;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:8px;background:rgba(49,200,255,.05);border:1px solid var(--border-color)}
-        .reviews-form.open{display:flex}
-        .reviews-form input,.reviews-form textarea{padding:9px 11px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);font-size:12.5px;font-family:var(--font);outline:none;resize:vertical}
-        .reviews-form input:focus,.reviews-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(49,200,255,.15)}
-        .reviews-form textarea{min-height:60px}
-        .reviews-form-label{font-size:10.5px;font-weight:700;color:var(--text-secondary);letter-spacing:.04em;text-transform:uppercase}
-        .review-stars-input{display:flex;gap:4px;justify-content:center;font-size:30px;line-height:1;user-select:none;-webkit-user-select:none;padding:4px 0}
-        .review-stars-input span{color:rgba(255,255,255,.2);cursor:pointer;transition:color .15s, transform .15s}
-        html[data-theme="light"] .review-stars-input span{color:rgba(15,23,42,.2)}
-        .review-stars-input span.active{color:#fbbf24}
-        .review-stars-input span.hover{color:#fbbf24;transform:scale(1.1)}
-        .reviews-form-actions{display:flex;gap:8px}
-        .reviews-form-actions button{flex:1;padding:10px;border-radius:6px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;border:none;transition:all var(--transition)}
-        .review-cancel-btn{background:rgba(255,255,255,.06);color:var(--text-secondary);border:1px solid var(--border-color) !important}
-        .review-submit-btn{background:var(--accent);color:var(--bg-primary)}
-        .review-submit-btn:hover{background:#5dd6ff}
-        .review-submit-btn:disabled{opacity:.6;cursor:wait}
-
         .promo-countdown{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:5px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#f87171;font-size:9.5px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
         .product-item .promo-countdown{position:absolute;bottom:2px;right:4px;z-index:3}
         .promo-countdown.expired{background:rgba(120,120,120,.15);border-color:rgba(120,120,120,.4);color:var(--text-muted)}
@@ -789,10 +687,6 @@
         .age-gate-blocked .age-gate-title{color:#fca5a5}
         .age-gate-blocked .age-gate-icon{animation:none}
 
-        @media (max-width:520px){
-            .feedback-btn{padding:0;width:38px;justify-content:center}
-            .feedback-btn span{display:none}
-        }
         @media (max-width:480px){
             .store-logo{height:32px;max-width:120px}
             .hero-logo{height:48px}
@@ -823,9 +717,6 @@
             .age-gate-icon{font-size:48px}
             .age-gate-title{font-size:18px}
             .age-gate-actions{flex-direction:column}
-            .feedback-card-thumb{width:48px;height:48px}
-            .feedback-card-head{gap:8px}
-            .feedback-card-price{display:none}
             .product-fav-btn,.product-share-btn{font-size:11px;padding:10px 8px}
         }
 
@@ -880,8 +771,7 @@
         .lab-nav a:hover{color:var(--cp-text)}
         .lab-nav a:hover::after{right:0}
         .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-        .header-actions .feedback-btn,.header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{height:38px;border:1px solid var(--cp-line);border-radius:3px;background:var(--cp-surface);color:var(--cp-muted);box-shadow:none;transform:none}
-        .header-actions .feedback-btn{padding:0 12px;font-size:11px}
+        .header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{height:38px;border:1px solid var(--cp-line);border-radius:3px;background:var(--cp-surface);color:var(--cp-muted);box-shadow:none;transform:none}
         .header-actions .notification-badge-btn{padding:6px 12px;color:var(--cp-muted);font-size:11px}
         .header-actions .notification-badge-btn .badge-count{background:var(--cp-brand);color:#0b0c0f;border-radius:2px}
         .header-actions .cart-btn{color:var(--cp-brand)}
@@ -1037,11 +927,11 @@
         .footer-mark{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border:1px solid var(--cp-brand);border-radius:2px;color:var(--cp-brand);font-family:var(--font-display);font-size:15px;font-weight:900;transform:skew(-5deg)}
         .store-footer-text{color:var(--cp-muted);font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.04em}
 
-        /* Modais, avaliações e checkout */
-        .product-modal,.info-modal,.promo-modal,.feedback-modal,.cart-modal,.favorites-modal,.checkout-modal,.password-modal,.pdf-modal-card,.age-gate-modal{border:1px solid var(--cp-line-strong);border-radius:6px;background:var(--cp-surface);box-shadow:0 28px 90px rgba(0,0,0,.7)}
+        /* Modais e checkout */
+        .product-modal,.info-modal,.promo-modal,.cart-modal,.favorites-modal,.checkout-modal,.password-modal,.pdf-modal-card,.age-gate-modal{border:1px solid var(--cp-line-strong);border-radius:6px;background:var(--cp-surface);box-shadow:0 28px 90px rgba(0,0,0,.7)}
         .product-modal{max-width:420px}
         .product-modal-image{border-color:var(--cp-line);background:#0c0e11}
-        .product-modal-close,.info-modal-close,.promo-modal-close,.feedback-modal-close,.cart-modal-close,.favorites-modal-close,.checkout-modal-close{border-radius:2px;background:var(--cp-surface-2);border-color:var(--cp-line);color:var(--cp-muted)}
+        .product-modal-close,.info-modal-close,.promo-modal-close,.cart-modal-close,.favorites-modal-close,.checkout-modal-close{border-radius:2px;background:var(--cp-surface-2);border-color:var(--cp-line);color:var(--cp-muted)}
         .product-modal-brand{color:var(--cp-brand);font-size:10px}
         .product-modal-name{color:var(--cp-text);font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1.05;text-transform:uppercase}
         .product-modal-price{color:var(--cp-brand);font-family:var(--font-display);font-size:36px;font-weight:900;letter-spacing:0}
@@ -1049,34 +939,29 @@
         .product-modal-old{color:var(--cp-muted)}
         .product-modal-note{border-color:var(--cp-line);color:var(--cp-muted)}
         .product-discount-badge,.product-discount-badge.promo-badge{border-radius:2px;background:var(--cp-brand);box-shadow:none}
-        .product-add-btn,.cart-checkout-btn,.checkout-submit-btn,.feedback-buy-btn{border-radius:2px;background:var(--cp-brand);color:#0b0c0f;box-shadow:none}
-        .product-add-btn:hover,.cart-checkout-btn:hover,.checkout-submit-btn:hover,.feedback-buy-btn:hover{background:var(--cp-brand-hover);box-shadow:none;transform:none}
+        .product-add-btn,.cart-checkout-btn,.checkout-submit-btn{border-radius:2px;background:var(--cp-brand);color:#0b0c0f;box-shadow:none}
+        .product-add-btn:hover,.cart-checkout-btn:hover,.checkout-submit-btn:hover{background:var(--cp-brand-hover);box-shadow:none;transform:none}
         .product-buy-now-btn{border:1px solid rgba(37,211,102,.5);border-radius:2px;background:rgba(37,211,102,.08);color:#4ade80}
         .product-buy-now-btn:hover{border-color:#25d366;background:rgba(37,211,102,.14)}
         .product-fav-btn,.product-share-btn{border-radius:2px;border-color:var(--cp-line);color:var(--cp-text)}
         .product-share-btn:hover{border-color:var(--cp-brand);background:var(--cp-brand-soft);color:var(--cp-brand)}
-        .info-modal::before,.promo-modal::before,.feedback-modal::before,.cart-modal::before,.favorites-modal::before,.checkout-modal::before,.age-gate-modal::before{height:4px;background:var(--cp-brand);opacity:1}
-        .info-modal-header,.promo-modal-header,.feedback-modal-header,.cart-modal-header,.favorites-modal-header,.checkout-modal-header{border-color:var(--cp-line)}
-        .info-modal-header-icon,.promo-modal-header-icon,.feedback-modal-header-icon,.cart-modal-header-icon,.favorites-modal-header-icon,.checkout-modal-header-icon{border:1px solid var(--cp-line);border-radius:2px;background:var(--cp-surface-2);box-shadow:none}
-        .info-modal-title,.promo-modal-title,.feedback-modal-title,.cart-modal-title,.favorites-modal-title,.checkout-modal-title{color:var(--cp-text);font-family:var(--font-display);font-size:25px;font-weight:800;letter-spacing:0;text-transform:uppercase}
+        .info-modal::before,.promo-modal::before,.cart-modal::before,.favorites-modal::before,.checkout-modal::before,.age-gate-modal::before{height:4px;background:var(--cp-brand);opacity:1}
+        .info-modal-header,.promo-modal-header,.cart-modal-header,.favorites-modal-header,.checkout-modal-header{border-color:var(--cp-line)}
+        .info-modal-header-icon,.promo-modal-header-icon,.cart-modal-header-icon,.favorites-modal-header-icon,.checkout-modal-header-icon{border:1px solid var(--cp-line);border-radius:2px;background:var(--cp-surface-2);box-shadow:none}
+        .info-modal-title,.promo-modal-title,.cart-modal-title,.favorites-modal-title,.checkout-modal-title{color:var(--cp-text);font-family:var(--font-display);font-size:25px;font-weight:800;letter-spacing:0;text-transform:uppercase}
         .promo-modal-title{background:none;-webkit-text-fill-color:var(--cp-text)}
-        .info-modal-subtitle,.promo-modal-subtitle,.feedback-modal-subtitle,.cart-modal-subtitle,.favorites-modal-subtitle,.checkout-modal-subtitle{color:var(--cp-muted)}
-        .promo-card,.feedback-card,.cart-item,.favorites-item,.review-item{border-color:var(--cp-line);border-radius:3px;background:var(--cp-surface-2)}
-        .promo-card:hover,.feedback-card:hover{border-color:var(--cp-brand);box-shadow:none;transform:none}
-        .promo-card-thumb,.feedback-card-thumb,.cart-item-thumb,.favorites-item-thumb{border-radius:2px;border-color:var(--cp-line)}
-        .promo-card-brand,.feedback-card-brand,.cart-item-brand,.favorites-item-brand{color:var(--cp-brand)}
-        .promo-card-new,.feedback-card-new,.reviews-avg,.reviews-add-btn{color:#ffb15c;text-shadow:none}
-        .reviews-add-btn{border-radius:2px;background:#ffb15c;color:#0b0c0f}
-        .reviews-toggle-btn{border-radius:2px;border-color:var(--cp-line);background:var(--cp-surface-2);color:var(--cp-brand)}
-        .reviews-form{border-color:var(--cp-line);border-radius:3px;background:var(--cp-bg)}
-        .review-submit-btn{border-radius:2px;background:var(--cp-brand);color:#0b0c0f}
-        .review-submit-btn:hover{background:var(--cp-brand-hover)}
+        .info-modal-subtitle,.promo-modal-subtitle,.cart-modal-subtitle,.favorites-modal-subtitle,.checkout-modal-subtitle{color:var(--cp-muted)}
+        .promo-card,.cart-item,.favorites-item{border-color:var(--cp-line);border-radius:3px;background:var(--cp-surface-2)}
+        .promo-card:hover{border-color:var(--cp-brand);box-shadow:none;transform:none}
+        .promo-card-thumb,.cart-item-thumb,.favorites-item-thumb{border-radius:2px;border-color:var(--cp-line)}
+        .promo-card-brand,.cart-item-brand,.favorites-item-brand{color:var(--cp-brand)}
+        .promo-card-new{color:#ffb15c;text-shadow:none}
         .cart-summary,.checkout-mini-summary{border-color:var(--cp-line);border-radius:3px;background:var(--cp-bg)}
         .cart-item-price,.favorites-item-price,.cart-summary-row.total .cart-summary-value,.checkout-mini-summary .mini-total .value{color:var(--cp-brand)}
         .cart-footer,.favorites-footer{border-color:var(--cp-line);background:var(--cp-bg)}
         .checkout-form-section-title{color:var(--cp-brand);font-family:var(--font-display);font-size:15px;letter-spacing:.04em}
-        .form-group input,.form-group select,.reviews-form input,.reviews-form textarea,.coupon-input-row input{border-color:var(--cp-line);border-radius:2px;background:var(--cp-bg);color:var(--cp-text)}
-        .form-group input:focus,.form-group select:focus,.reviews-form input:focus,.reviews-form textarea:focus{border-color:var(--cp-brand);box-shadow:0 0 0 3px var(--cp-brand-soft)}
+        .form-group input,.form-group select,.coupon-input-row input{border-color:var(--cp-line);border-radius:2px;background:var(--cp-bg);color:var(--cp-text)}
+        .form-group input:focus,.form-group select:focus{border-color:var(--cp-brand);box-shadow:0 0 0 3px var(--cp-brand-soft)}
         .checkout-submit-btn{background:#25d366;color:#06130b}
         .checkout-submit-btn:hover{background:#42dc79}
         .coupon-section{border-color:rgba(255,177,92,.45);border-radius:3px;background:rgba(255,177,92,.06)}
@@ -1126,7 +1011,7 @@
         html[data-theme="light"] body{background:var(--cp-bg);color:var(--cp-text)}
         html[data-theme="light"] .store-header,html[data-theme="light"] .store-footer{background:var(--cp-header)}
         html[data-theme="light"] .header-brand .store-logo{padding:4px 7px;border-radius:2px;background:#101216}
-        html[data-theme="light"] .lab-primary-action,html[data-theme="light"] .product-add-btn,html[data-theme="light"] .cart-checkout-btn,html[data-theme="light"] .feedback-buy-btn,html[data-theme="light"] .age-gate-yes{color:#fff}
+        html[data-theme="light"] .lab-primary-action,html[data-theme="light"] .product-add-btn,html[data-theme="light"] .cart-checkout-btn,html[data-theme="light"] .age-gate-yes{color:#fff}
         html[data-theme="light"] .lab-hero-title span{color:#0b0c0f;background:#ff5a36}
         html[data-theme="light"] .lab-secondary-action{color:var(--cp-hero-text)}
         html[data-theme="light"] .promo-button{background:#eee2dc}
@@ -1135,11 +1020,11 @@
         html[data-theme="light"] .product-item:hover,html[data-theme="light"] .product-item.has-promo:hover{background:var(--cp-surface-2)}
         html[data-theme="light"] .category-products{background:var(--cp-bg)}
         html[data-theme="light"] .product-thumb{background:#e4e3de}
-        html[data-theme="light"] .product-modal,html[data-theme="light"] .info-modal,html[data-theme="light"] .promo-modal,html[data-theme="light"] .feedback-modal,html[data-theme="light"] .cart-modal,html[data-theme="light"] .favorites-modal,html[data-theme="light"] .checkout-modal,html[data-theme="light"] .password-modal,html[data-theme="light"] .pdf-modal-card,html[data-theme="light"] .age-gate-modal{background:var(--cp-surface)!important;color:var(--cp-text)}
+        html[data-theme="light"] .product-modal,html[data-theme="light"] .info-modal,html[data-theme="light"] .promo-modal,html[data-theme="light"] .cart-modal,html[data-theme="light"] .favorites-modal,html[data-theme="light"] .checkout-modal,html[data-theme="light"] .password-modal,html[data-theme="light"] .pdf-modal-card,html[data-theme="light"] .age-gate-modal{background:var(--cp-surface)!important;color:var(--cp-text)}
         html[data-theme="light"] .product-modal-image{background:#e4e3de!important}
         html[data-theme="light"] .product-buy-now-btn{color:#14753a}
         html[data-theme="light"] .promo-countdown{background:#f3ded7;color:#9e2f16}
-        html[data-theme="light"] .cart-item,html[data-theme="light"] .favorites-item,html[data-theme="light"] .promo-card,html[data-theme="light"] .feedback-card,html[data-theme="light"] .review-item,html[data-theme="light"] .search-result-item{background:var(--cp-surface-2)}
+        html[data-theme="light"] .cart-item,html[data-theme="light"] .favorites-item,html[data-theme="light"] .promo-card,html[data-theme="light"] .search-result-item{background:var(--cp-surface-2)}
         html[data-theme="light"] .age-gate-title{color:var(--cp-text)}
 
         @keyframes cpHeroIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
@@ -1161,8 +1046,8 @@
             .header-brand .store-logo{height:34px;max-width:112px}
             .header-brand .store-name-header{font-size:17px}
             .header-actions{gap:5px}
-            .header-actions .feedback-btn,.header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:34px;height:34px;padding:0;justify-content:center}
-            .header-actions .feedback-btn span,.notification-badge-btn #notifText{display:none}
+            .header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:34px;height:34px;padding:0;justify-content:center}
+            .notification-badge-btn #notifText{display:none}
             .notification-badge-btn .badge-count{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 3px;font-size:9px}
             .store-main{padding:16px 12px 104px}
             .lab-hero{display:block;min-height:0;margin-bottom:32px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
@@ -1222,13 +1107,13 @@
             .header-brand{flex:0 1 auto}
             .header-brand .store-logo{height:30px;max-width:86px}
             .header-actions{margin-left:auto;gap:4px}
-            .header-actions .feedback-btn,.header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:32px;height:32px}
+            .header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:32px;height:32px}
             .header-actions svg{width:17px;height:17px}
         }
         @media (max-width:340px){
             .header-brand .store-logo{max-width:72px}
             .header-actions{gap:3px}
-            .header-actions .feedback-btn,.header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:30px;height:30px}
+            .header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:30px;height:30px}
             .lab-hero-title{font-size:2.85rem}
             .quick-links-grid,.social-grid{grid-template-columns:1fr}
         }
@@ -1275,12 +1160,6 @@
                     <a href="#operacoes">Seu pedido</a>
                 </nav>
                 <div class="header-actions">
-                <button class="feedback-btn" id="feedbackBtn" type="button" aria-label="Ver todos os feedbacks dos clientes">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
-                    </svg>
-                    <span>Feedbacks</span>
-                </button>
                 <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Alternar tema">
                     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -1755,36 +1634,6 @@
                     <span class="product-modal-price" id="pmPrice">R$ 0,00</span>
                 </div>
                 <div id="pmCountdownWrap"></div>
-                <div class="product-reviews" id="pmReviewsWrap">
-                    <div class="reviews-summary">
-                        <div class="reviews-avg" id="pmReviewsAvg">—</div>
-                        <div class="reviews-stars" id="pmReviewsStars">☆☆☆☆☆</div>
-                        <div class="reviews-count" id="pmReviewsCount">Sem avaliações</div>
-                        <button class="reviews-toggle-btn" id="pmReviewsToggle" type="button">Ver avaliações</button>
-                    </div>
-                    <div class="reviews-body" id="pmReviewsBody">
-                        <div class="reviews-list" id="pmReviewsList">
-                            <div class="reviews-empty">Carregando avaliações…</div>
-                        </div>
-                        <button class="reviews-add-btn" id="pmReviewsAddBtn" type="button">⭐ Avaliar produto</button>
-                        <div class="reviews-form" id="pmReviewsForm">
-                            <span class="reviews-form-label">Sua nota</span>
-                            <div class="review-stars-input" id="pmReviewStarsInput">
-                                <span data-value="1">★</span>
-                                <span data-value="2">★</span>
-                                <span data-value="3">★</span>
-                                <span data-value="4">★</span>
-                                <span data-value="5">★</span>
-                            </div>
-                            <input type="text" id="pmReviewName" placeholder="Seu nome" maxlength="40" autocomplete="name">
-                            <textarea id="pmReviewComment" placeholder="Conte sua experiência (opcional)" maxlength="300"></textarea>
-                            <div class="reviews-form-actions">
-                                <button type="button" class="review-cancel-btn" id="pmReviewCancel">Cancelar</button>
-                                <button type="button" class="review-submit-btn" id="pmReviewSubmit">Enviar avaliação</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div class="product-actions">
                     <button class="product-add-btn" id="pmAddBtn" type="button">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1829,21 +1678,6 @@
                 <button class="promo-modal-close" id="promoModalClose" type="button" aria-label="Fechar">✕</button>
             </div>
             <div class="promo-modal-body" id="promoModalBody"></div>
-        </div>
-    </div>
-
-    <!-- ⭐ MODAL DE FEEDBACKS -->
-    <div class="feedback-modal-overlay" id="feedbackModalOverlay">
-        <div class="feedback-modal" role="dialog" aria-modal="true">
-            <div class="feedback-modal-header">
-                <div class="feedback-modal-header-icon">⭐</div>
-                <div class="feedback-modal-header-text">
-                    <h3 class="feedback-modal-title">Feedbacks dos Clientes</h3>
-                    <p class="feedback-modal-subtitle" id="feedbackModalSubtitle">Avaliações reais de quem já comprou</p>
-                </div>
-                <button class="feedback-modal-close" id="feedbackModalClose" type="button" aria-label="Fechar">✕</button>
-            </div>
-            <div class="feedback-modal-body" id="feedbackModalBody"></div>
         </div>
     </div>
 
@@ -2258,7 +2092,6 @@ if ('serviceWorker' in navigator) {
     var FB_COLLECTION = 'respectPharma';
     var FB_DOC_ID = 'store';
     var FB_IMG_COLLECTION = 'respectPharma_images';
-    var FB_REVIEWS_COLLECTION = 'respectPharma_reviews';
     var FB_PRIVATE_COLLECTION = 'respectPharma_private';
     var FB_WHATSAPP_DOC_ID = 'whatsapp';
 
@@ -2364,9 +2197,6 @@ if ('serviceWorker' in navigator) {
 
     var pdfAbortRequested = false;
     var pdfBuildInProgress = false;
-
-    var reviewsCache = {};
-    var currentReviewRating = 0;
 
     var appliedCoupon = null;
 
@@ -3138,318 +2968,6 @@ if ('serviceWorker' in navigator) {
     }
     setInterval(updateAllCountdowns, 1000);
 
-    function reviewStarsHtml(rating, useOffClass) {
-        var r = Math.round(Number(rating) || 0);
-        var s = '';
-        for (var i = 1; i <= 5; i++) {
-            if (i <= r) s += '★';
-            else s += (useOffClass ? '<span class="off">★</span>' : '☆');
-        }
-        return s;
-    }
-    function computeReviewsStats(reviews) {
-        if (!Array.isArray(reviews) || !reviews.length) return { avg: 0, count: 0 };
-        var sum = 0;
-        reviews.forEach(function(r){ sum += Math.max(1, Math.min(5, Number(r.rating) || 0)); });
-        return { avg: sum / reviews.length, count: reviews.length };
-    }
-    function updateReviewsSummaryUI(productId) {
-        var reviews = reviewsCache[productId] || [];
-        var stats = computeReviewsStats(reviews);
-        var avgEl = document.getElementById('pmReviewsAvg');
-        var starsEl = document.getElementById('pmReviewsStars');
-        var countEl = document.getElementById('pmReviewsCount');
-        if (!avgEl || !starsEl || !countEl) return;
-        if (stats.count > 0) {
-            avgEl.textContent = stats.avg.toFixed(1);
-            starsEl.innerHTML = reviewStarsHtml(stats.avg, true);
-            countEl.textContent = stats.count + (stats.count === 1 ? ' avaliação' : ' avaliações');
-        } else {
-            avgEl.textContent = '—';
-            starsEl.innerHTML = reviewStarsHtml(0, true);
-            countEl.textContent = 'Sem avaliações';
-        }
-    }
-    function renderReviewsList(productId) {
-        var list = document.getElementById('pmReviewsList');
-        if (!list) return;
-        var reviews = reviewsCache[productId] || [];
-        if (!reviews.length) {
-            list.innerHTML = '<div class="reviews-empty">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</div>';
-            return;
-        }
-        var sorted = reviews.slice().sort(function(a, b) {
-            return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-        });
-        var frag = document.createDocumentFragment();
-        sorted.forEach(function(r) {
-            var item = document.createElement('div');
-            item.className = 'review-item';
-            var dateTxt = '';
-            if (r.createdAt) {
-                try { dateTxt = new Date(r.createdAt).toLocaleDateString('pt-BR'); } catch (e) {}
-            }
-            item.innerHTML =
-                '<div class="review-item-head">' +
-                    '<span class="review-item-name">' + esc(r.name || 'Cliente') + '</span>' +
-                    '<span class="review-item-stars">' + reviewStarsHtml(r.rating, true) + '</span>' +
-                '</div>' +
-                (r.comment ? '<div class="review-item-comment">' + esc(r.comment) + '</div>' : '') +
-                (dateTxt ? '<div class="review-item-date" style="margin-top:4px">' + esc(dateTxt) + '</div>' : '');
-            frag.appendChild(item);
-        });
-        list.innerHTML = '';
-        list.appendChild(frag);
-    }
-    function fetchReviewsFromFirestore(productId) {
-        if (!fbReady || !fbDb || !productId) return Promise.resolve([]);
-        return fbDb.collection(FB_REVIEWS_COLLECTION).doc(productId).get()
-            .then(function(snap) {
-                if (snap.exists) {
-                    var d = snap.data() || {};
-                    return Array.isArray(d.reviews) ? d.reviews : [];
-                }
-                return [];
-            })
-            .catch(function(){ return []; });
-    }
-    function loadAndRenderReviews(productId) {
-        if (!productId) return;
-        var list = document.getElementById('pmReviewsList');
-        if (list && !reviewsCache[productId]) {
-            list.innerHTML = '<div class="reviews-loading">Carregando avaliações…</div>';
-        }
-        updateReviewsSummaryUI(productId);
-        renderReviewsList(productId);
-        fetchReviewsFromFirestore(productId).then(function(reviews) {
-            reviewsCache[productId] = reviews;
-            if (currentProduct && currentProduct.id === productId) {
-                updateReviewsSummaryUI(productId);
-                renderReviewsList(productId);
-            }
-        });
-    }
-    function submitReview() {
-        if (!currentProduct) return;
-        var productId = currentProduct.id;
-        var nameEl = document.getElementById('pmReviewName');
-        var commentEl = document.getElementById('pmReviewComment');
-        var btn = document.getElementById('pmReviewSubmit');
-        var name = (nameEl.value || '').trim();
-        var comment = (commentEl.value || '').trim();
-        var rating = Number(currentReviewRating) || 0;
-        if (!name) { showToast('Informe seu nome.', 'error'); nameEl.focus(); return; }
-        if (rating < 1 || rating > 5) { showToast('Escolha uma nota de 1 a 5 estrelas.', 'error'); return; }
-        if (!fbReady || !fbDb) { showToast('Sem conexão com o servidor de avaliações.', 'error'); return; }
-        var review = {
-            id: uid('rev'),
-            name: name.slice(0, 40),
-            comment: comment.slice(0, 300),
-            rating: rating,
-            createdAt: Date.now()
-        };
-        btn.disabled = true;
-        btn.textContent = 'Enviando…';
-        var docRef = fbDb.collection(FB_REVIEWS_COLLECTION).doc(productId);
-        docRef.set({
-            reviews: firebase.firestore.FieldValue.arrayUnion(review)
-        }, { merge: true }).then(function() {
-            reviewsCache[productId] = (reviewsCache[productId] || []).concat([review]);
-            updateReviewsSummaryUI(productId);
-            renderReviewsList(productId);
-            document.getElementById('pmReviewsForm').classList.remove('open');
-            nameEl.value = '';
-            commentEl.value = '';
-            currentReviewRating = 0;
-            updateReviewStarsInput(0);
-            showToast('⭐ Avaliação enviada. Obrigado!', 'success');
-        }).catch(function(err) {
-            console.warn('Erro ao enviar avaliação:', err);
-            showToast('Erro ao enviar avaliação. Tente novamente.', 'error');
-        }).then(function() {
-            btn.disabled = false;
-            btn.textContent = 'Enviar avaliação';
-        });
-    }
-    function updateReviewStarsInput(value) {
-        var wrap = document.getElementById('pmReviewStarsInput');
-        if (!wrap) return;
-        var spans = wrap.querySelectorAll('span');
-        spans.forEach(function(s) {
-            var v = Number(s.getAttribute('data-value')) || 0;
-            if (v <= value) s.classList.add('active');
-            else s.classList.remove('active');
-        });
-    }
-
-    // ⭐ MODAL DE FEEDBACKS
-    function openFeedbackModal() {
-        renderFeedbackModal();
-        document.getElementById('feedbackModalOverlay').classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-    function closeFeedbackModal() {
-        document.getElementById('feedbackModalOverlay').classList.remove('active');
-        if (!isAnyModalOpen()) document.body.style.overflow = '';
-    }
-    function renderFeedbackModal() {
-        var body = document.getElementById('feedbackModalBody');
-        var subtitle = document.getElementById('feedbackModalSubtitle');
-        body.innerHTML = '<div class="feedback-loading">⏳ Carregando feedbacks dos clientes…</div>';
-        subtitle.textContent = 'Avaliações reais de quem já comprou';
-
-        if (!fbReady || !fbDb) {
-            renderFeedbackFromData(collectLocalReviews());
-            return;
-        }
-
-        fbDb.collection(FB_REVIEWS_COLLECTION).get().then(function(snapshot) {
-            var allReviews = {};
-            snapshot.forEach(function(doc) {
-                var d = doc.data() || {};
-                if (Array.isArray(d.reviews) && d.reviews.length) {
-                    allReviews[doc.id] = d.reviews;
-                }
-            });
-            Object.keys(allReviews).forEach(function(pid) {
-                reviewsCache[pid] = allReviews[pid];
-            });
-            renderFeedbackFromData(allReviews);
-        }).catch(function(err) {
-            console.warn('Erro ao carregar feedbacks:', err);
-            renderFeedbackFromData(collectLocalReviews());
-        });
-    }
-    function collectLocalReviews() {
-        var out = {};
-        Object.keys(reviewsCache).forEach(function(pid) {
-            if (reviewsCache[pid] && reviewsCache[pid].length) out[pid] = reviewsCache[pid];
-        });
-        return out;
-    }
-    function renderFeedbackFromData(allReviews) {
-        var body = document.getElementById('feedbackModalBody');
-        var subtitle = document.getElementById('feedbackModalSubtitle');
-
-        var items = [];
-        Object.keys(allReviews).forEach(function(pid) {
-            var product = findProductById(pid);
-            if (!product) return;
-            var reviews = allReviews[pid] || [];
-            if (!reviews.length) return;
-            var stats = computeReviewsStats(reviews);
-            items.push({ product: product, reviews: reviews, stats: stats });
-        });
-
-        if (!items.length) {
-            subtitle.textContent = 'Nenhum feedback ainda';
-            body.innerHTML = '<div class="promo-empty"><div class="promo-empty-icon">⭐</div><h4 class="promo-empty-title">Sem feedbacks ainda</h4><p class="promo-empty-desc">Assim que os clientes avaliarem os produtos, os feedbacks aparecerão aqui.</p></div>';
-            return;
-        }
-
-        items.sort(function(a, b) {
-            if (b.stats.count !== a.stats.count) return b.stats.count - a.stats.count;
-            return b.stats.avg - a.stats.avg;
-        });
-
-        var totalReviews = items.reduce(function(acc, it) { return acc + it.stats.count; }, 0);
-        subtitle.textContent = totalReviews + ' avaliaç' + (totalReviews === 1 ? 'ão' : 'ões') +
-            ' em ' + items.length + ' produto' + (items.length === 1 ? '' : 's');
-
-        var frag = document.createDocumentFragment();
-        items.forEach(function(it) { frag.appendChild(buildFeedbackCard(it)); });
-        body.innerHTML = '';
-        body.appendChild(frag);
-    }
-    function buildFeedbackCard(item) {
-        var product = item.product;
-        var reviews = item.reviews;
-        var stats = item.stats;
-
-        var card = document.createElement('div');
-        card.className = 'feedback-card';
-
-        var head = document.createElement('div');
-        head.className = 'feedback-card-head';
-
-        var img = document.createElement('img');
-        img.className = 'feedback-card-thumb';
-        img.alt = product.name;
-        img.setAttribute('data-name', product.name);
-        var cached = getRefSync(product.image);
-        img.src = cached || svgPlaceholder(product.name);
-        if ((isCloudRef(product.image) || isIdbRef(product.image)) && !cached) {
-            loadRefIntoImg(product.image, img, product.name);
-        }
-
-        var info = document.createElement('div');
-        info.className = 'feedback-card-info';
-        info.innerHTML =
-            '<span class="feedback-card-brand">' + esc(product.brand) + '</span>' +
-            '<span class="feedback-card-name">' + esc(product.name) + '</span>' +
-            '<div class="feedback-card-stats">' +
-                '<span class="feedback-card-avg">' + stats.avg.toFixed(1) + '</span>' +
-                '<span class="feedback-card-stars">' + reviewStarsHtml(stats.avg, true) + '</span>' +
-                '<span class="feedback-card-count">(' + stats.count + ')</span>' +
-            '</div>';
-
-        var priceEl = document.createElement('div');
-        priceEl.className = 'feedback-card-price';
-        var onPromo = isOnPromo(product);
-        if (onPromo) {
-            priceEl.innerHTML = '<span class="feedback-card-old">' + formatBRL(product.price) + '</span>' +
-                '<span class="feedback-card-new">' + formatBRL(product.promoPrice) + '</span>';
-        } else {
-            priceEl.innerHTML = '<span class="feedback-card-new">' + formatBRL(product.price) + '</span>';
-        }
-
-        head.appendChild(img);
-        head.appendChild(info);
-        head.appendChild(priceEl);
-
-        var list = document.createElement('div');
-        list.className = 'feedback-card-reviews';
-        var sorted = reviews.slice().sort(function(a, b) {
-            return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-        });
-        var MAX_SHOW = 3;
-        sorted.slice(0, MAX_SHOW).forEach(function(r) {
-            var rv = document.createElement('div');
-            rv.className = 'feedback-review';
-            rv.innerHTML =
-                '<div class="feedback-review-head">' +
-                    '<span class="feedback-review-name">' + esc(r.name || 'Cliente') + '</span>' +
-                    '<span class="feedback-review-stars">' + reviewStarsHtml(r.rating, true) + '</span>' +
-                '</div>' +
-                (r.comment ? '<div class="feedback-review-comment">' + esc(r.comment) + '</div>' : '');
-            list.appendChild(rv);
-        });
-        if (sorted.length > MAX_SHOW) {
-            var more = document.createElement('div');
-            more.className = 'feedback-more';
-            var rest = sorted.length - MAX_SHOW;
-            more.textContent = '+ ' + rest + ' avaliaç' + (rest === 1 ? 'ão' : 'ões') + '…';
-            list.appendChild(more);
-        }
-
-        var actions = document.createElement('div');
-        actions.className = 'feedback-card-actions';
-        var btn = document.createElement('button');
-        btn.className = 'feedback-buy-btn';
-        btn.type = 'button';
-        btn.innerHTML = '🛒 Ver produto e comprar';
-        btn.addEventListener('click', function() {
-            closeFeedbackModal();
-            openProductModal(product);
-        });
-        actions.appendChild(btn);
-
-        card.appendChild(head);
-        card.appendChild(list);
-        card.appendChild(actions);
-        return card;
-    }
-
     function initAgeGate() {
         var ok = false;
         try { ok = localStorage.getItem(AGE_KEY) === '1'; } catch (e) {}
@@ -3882,15 +3400,6 @@ if ('serviceWorker' in navigator) {
             cdWrap.appendChild(cd);
         }
 
-        document.getElementById('pmReviewsToggle').textContent = 'Ver avaliações';
-        document.getElementById('pmReviewsBody').classList.remove('open');
-        document.getElementById('pmReviewsForm').classList.remove('open');
-        document.getElementById('pmReviewName').value = '';
-        document.getElementById('pmReviewComment').value = '';
-        currentReviewRating = 0;
-        updateReviewStarsInput(0);
-        loadAndRenderReviews(product.id);
-
         // ⭐ Atualiza botão de favorito
         updateProductFavBtn();
 
@@ -3908,7 +3417,6 @@ if ('serviceWorker' in navigator) {
         return document.getElementById('cartOverlay').classList.contains('active') ||
             document.getElementById('checkoutOverlay').classList.contains('active') ||
             document.getElementById('promoModalOverlay').classList.contains('active') ||
-            document.getElementById('feedbackModalOverlay').classList.contains('active') ||
             document.getElementById('freightModalOverlay').classList.contains('active') ||
             document.getElementById('rulesModalOverlay').classList.contains('active') ||
             document.getElementById('passwordOverlay').classList.contains('active') ||
@@ -5874,14 +5382,6 @@ if ('serviceWorker' in navigator) {
         var updateBtn = document.getElementById('updateSystemBtn');
         if (updateBtn) updateBtn.addEventListener('click', applySystemUpdate);
 
-        // ⭐ FEEDBACK BUTTON
-        var feedbackBtn = document.getElementById('feedbackBtn');
-        if (feedbackBtn) feedbackBtn.addEventListener('click', openFeedbackModal);
-        var feedbackClose = document.getElementById('feedbackModalClose');
-        if (feedbackClose) feedbackClose.addEventListener('click', closeFeedbackModal);
-        var feedbackOverlay = document.getElementById('feedbackModalOverlay');
-        if (feedbackOverlay) feedbackOverlay.addEventListener('click', function(e) { if (e.target === this) closeFeedbackModal(); });
-
         // ⭐ FAVORITOS BUTTON (HEADER)
         var favoritesBtn = document.getElementById('favoritesBtn');
         if (favoritesBtn) favoritesBtn.addEventListener('click', openFavoritesModal);
@@ -6177,53 +5677,6 @@ if ('serviceWorker' in navigator) {
         // ⭐ BOTÃO COMPARTILHAR NO MODAL
         document.getElementById('pmShareBtn').addEventListener('click', shareCurrentProduct);
 
-        document.getElementById('pmReviewsToggle').addEventListener('click', function() {
-            var body = document.getElementById('pmReviewsBody');
-            var opened = body.classList.toggle('open');
-            this.textContent = opened ? 'Ocultar avaliações' : 'Ver avaliações';
-            if (opened && currentProduct) {
-                loadAndRenderReviews(currentProduct.id);
-            }
-        });
-        document.getElementById('pmReviewsAddBtn').addEventListener('click', function() {
-            var form = document.getElementById('pmReviewsForm');
-            var opened = form.classList.toggle('open');
-            if (opened) {
-                setTimeout(function() { document.getElementById('pmReviewName').focus(); }, 100);
-            }
-        });
-        document.getElementById('pmReviewCancel').addEventListener('click', function() {
-            document.getElementById('pmReviewsForm').classList.remove('open');
-            currentReviewRating = 0;
-            updateReviewStarsInput(0);
-        });
-        document.getElementById('pmReviewSubmit').addEventListener('click', submitReview);
-
-        var starsWrap = document.getElementById('pmReviewStarsInput');
-        if (starsWrap) {
-            starsWrap.addEventListener('click', function(e) {
-                var s = e.target.closest ? e.target.closest('span[data-value]') : null;
-                if (!s) return;
-                currentReviewRating = Number(s.getAttribute('data-value')) || 0;
-                updateReviewStarsInput(currentReviewRating);
-            });
-            starsWrap.addEventListener('mouseover', function(e) {
-                var s = e.target.closest ? e.target.closest('span[data-value]') : null;
-                if (!s) return;
-                var v = Number(s.getAttribute('data-value')) || 0;
-                var spans = starsWrap.querySelectorAll('span');
-                spans.forEach(function(sp) {
-                    var sv = Number(sp.getAttribute('data-value')) || 0;
-                    if (sv <= v) sp.classList.add('hover');
-                    else sp.classList.remove('hover');
-                });
-            });
-            starsWrap.addEventListener('mouseleave', function() {
-                var spans = starsWrap.querySelectorAll('span');
-                spans.forEach(function(sp) { sp.classList.remove('hover'); });
-            });
-        }
-
         document.getElementById('promoButton').addEventListener('click', openPromoModal);
         document.getElementById('promoModalClose').addEventListener('click', closePromoModal);
         document.getElementById('promoModalOverlay').addEventListener('click', function(e) { if (e.target === this) closePromoModal(); });
@@ -6293,7 +5746,6 @@ if ('serviceWorker' in navigator) {
                 if (document.getElementById('checkoutOverlay').classList.contains('active')) { closeCheckoutModal(); return; }
                 if (document.getElementById('cartOverlay').classList.contains('active')) { closeCartModal(); return; }
                 if (document.getElementById('notifModalOverlay').classList.contains('active')) { closeNotifModal(); return; }
-                if (document.getElementById('feedbackModalOverlay').classList.contains('active')) { closeFeedbackModal(); return; }
                 if (document.getElementById('favoritesOverlay').classList.contains('active')) { closeFavoritesModal(); return; }
                 if (document.getElementById('promoModalOverlay').classList.contains('active')) { closePromoModal(); return; }
                 if (document.getElementById('freightModalOverlay').classList.contains('active')) { closeFreightModal(); return; }
@@ -6529,7 +5981,6 @@ if ('serviceWorker' in navigator) {
         openCheckoutModal: openCheckoutModal,
         openFreightModal: openFreightModal,
         openRulesModal: openRulesModal,
-        openFeedbackModal: openFeedbackModal,
         openFavoritesModal: openFavoritesModal,
         renderCategories: renderCategories,
         performSearch: performSearch,
@@ -6549,8 +6000,6 @@ if ('serviceWorker' in navigator) {
         toggleTheme: toggleTheme,
         applyTheme: applyTheme,
         getCurrentTheme: getCurrentTheme,
-        loadProductReviews: loadAndRenderReviews,
-        getReviewsCache: function() { return reviewsCache; },
         applyCoupon: function(code) {
             var input = document.getElementById('coCouponInput');
             if (input) input.value = String(code || '').toUpperCase();
