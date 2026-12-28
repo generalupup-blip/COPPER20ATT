@@ -8,7 +8,7 @@
     <meta property="og:title" content="CENTRALPREMIUM — Performance">
     <meta property="og:description" content="Performance para quem treina sério. Catálogo multi-marcas e atendimento direto.">
     <meta property="og:site_name" content="CENTRALPREMIUM">
-    <meta name="theme-color" content="#0b0c0f">
+    <meta name="theme-color" content="#05070b">
 
     <script>
     (function(){
@@ -33,7 +33,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Saira+Condensed:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
     <style>
         :root{
             --bg-primary:#02050b;--bg-secondary:#07101d;--bg-card:#0a1322;--bg-header:#07101d;--bg-input:#0a1322;
@@ -723,22 +723,23 @@
         /* CENTRALPREMIUM — identidade Performance */
         :root{
             --font:'Manrope',sans-serif;
-            --font-display:'Barlow Condensed',sans-serif;
+            --font-display:'Saira Condensed',sans-serif;
             --font-mono:'Manrope',sans-serif;
-            --cp-bg:#0b0c0f;
-            --cp-surface:#14161a;
-            --cp-surface-2:#1b1e23;
-            --cp-header:rgba(11,12,15,.96);
-            --cp-text:#f2efe8;
-            --cp-muted:#a4adb8;
-            --cp-line:rgba(242,239,232,.13);
-            --cp-line-strong:rgba(242,239,232,.24);
-            --cp-brand:#ff5a36;
-            --cp-brand-hover:#ff7455;
-            --cp-brand-soft:rgba(255,90,54,.12);
-            --cp-hero:#101216;
-            --cp-hero-text:#f2efe8;
-            --cp-hero-muted:#a4adb8;
+            --cp-bg:#05070b;
+            --cp-surface:#0d1118;
+            --cp-surface-2:#151b24;
+            --cp-header:rgba(5,7,11,.90);
+            --cp-text:#f4f7fb;
+            --cp-muted:#9aa8b8;
+            --cp-line:rgba(148,180,215,.16);
+            --cp-line-strong:rgba(148,180,215,.30);
+            --cp-brand:#55d7ff;
+            --cp-brand-hover:#9beaff;
+            --cp-brand-secondary:#ff8a3d;
+            --cp-brand-soft:rgba(85,215,255,.10);
+            --cp-hero:#060910;
+            --cp-hero-text:#f4f7fb;
+            --cp-hero-muted:#aab9c9;
             --radius:4px;
             --radius-sm:3px;
             --radius-lg:6px;
@@ -792,42 +793,58 @@
         .search-result-price,.search-match-highlight{color:var(--cp-brand)}
         .search-match-highlight{background:var(--cp-brand-soft)}
 
-        /* Hero: tipografia de competição e arte de treino */
-        .store-main{max-width:1180px;padding:28px 24px 112px}
-        .lab-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);min-height:520px;margin:0 0 48px;overflow:hidden;border:1px solid #2a2e35;border-radius:3px;background:var(--cp-hero);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
-        .lab-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.025),transparent 45%);pointer-events:none}
-        .lab-hero::after{content:'';position:absolute;top:0;left:0;width:38%;height:4px;background:var(--cp-brand);pointer-events:none}
-        .lab-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:44px 48px;animation:cpHeroIn .55s ease both}
-        .lab-hero-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--cp-hero-muted);font-size:11px;font-weight:700;line-height:1.5}
-        .lab-hero-status>span:last-child{margin-left:auto;color:var(--cp-hero-muted);font-size:10px}
-        .lab-status-dot{width:8px;height:8px;flex-shrink:0;border-radius:0;background:var(--cp-brand);box-shadow:none;transform:rotate(45deg)}
-        .lab-brand-lockup{display:flex;align-items:center;gap:18px;margin:26px 0 24px;padding-bottom:20px;border-bottom:1px solid rgba(242,239,232,.13)}
-        .lab-brand-lockup .hero-logo{height:58px;max-width:176px;border-radius:0;object-fit:contain}
-        .lab-brand-lockup>span{color:var(--cp-hero-muted);font-size:10px;font-weight:700;line-height:1.6;letter-spacing:.03em;text-transform:uppercase}
-        .lab-hero-title{max-width:100%;color:var(--cp-hero-text);font-family:var(--font-display);font-size:clamp(4rem,6.7vw,5.75rem);font-weight:900;line-height:.85;letter-spacing:-.025em;text-transform:uppercase}
-        .lab-hero-title span{display:inline-block;max-width:100%;margin-top:7px;padding:2px 12px 6px;background:var(--cp-brand);color:#0b0c0f;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
-        .lab-hero .hero-tagline{max-width:32rem;margin-top:22px;color:var(--cp-hero-muted);font-size:14px;font-weight:500;line-height:1.65;letter-spacing:0;text-align:left}
-        .lab-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
-        .lab-primary-action,.lab-secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:0 20px;border-radius:2px;font-family:var(--font);font-size:12px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-        .lab-primary-action{border:1px solid var(--cp-brand);background:var(--cp-brand);color:#0b0c0f}
-        .lab-primary-action:hover{background:var(--cp-brand-hover);border-color:var(--cp-brand-hover)}
-        .lab-secondary-action{border:1px solid rgba(242,239,232,.25);background:transparent;color:var(--cp-hero-text)}
+        /* Hero cinematográfico: força, vidro e aço em 3D real */
+        .store-main{max-width:1240px;padding:28px 24px 112px}
+        .lab-hero{position:relative;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);min-height:640px;margin:0 0 56px;overflow:hidden;border:1px solid var(--cp-line-strong);border-radius:0;background:var(--cp-hero);box-shadow:0 40px 120px rgba(0,0,0,.42);clip-path:polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,38px 100%,0 calc(100% - 38px));isolation:isolate}
+        .lab-hero::before{content:'';position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(148,180,215,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,180,215,.035) 1px,transparent 1px);background-size:72px 72px;pointer-events:none}
+        .lab-hero::after{content:'';position:absolute;top:0;left:0;z-index:5;width:168px;height:3px;background:var(--cp-brand);box-shadow:0 0 24px rgba(85,215,255,.65);pointer-events:none}
+        .lab-hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:48px 24px 44px 48px;background:linear-gradient(90deg,rgba(6,9,16,.99) 72%,rgba(6,9,16,.78));animation:cpHeroIn .55s ease both}
+        .lab-hero-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--cp-hero-muted);font-size:11px;font-weight:700;line-height:1.5}
+        .lab-hero-status>span:last-child{margin-left:0;color:var(--cp-hero-muted);font-size:10px}
+        .lab-status-dot{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:var(--cp-brand);box-shadow:0 0 16px rgba(85,215,255,.8)}
+        .lab-brand-lockup{display:flex;align-items:center;gap:18px;margin:34px 0 28px;padding:0}
+        .lab-brand-lockup .hero-logo{height:56px;max-width:164px;border-radius:0;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+        .lab-brand-lockup>span{padding-left:18px;border-left:1px solid var(--cp-line-strong);color:var(--cp-hero-muted);font-size:10px;font-weight:700;line-height:1.55;letter-spacing:.03em;text-transform:uppercase}
+        .lab-hero-title{max-width:100%;color:var(--cp-hero-text);font-family:var(--font-display);font-size:clamp(5rem,7.4vw,7.2rem);font-weight:900;line-height:.77;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance;text-shadow:0 12px 40px rgba(0,0,0,.35)}
+        .lab-hero .hero-tagline{max-width:27rem;margin-top:26px;color:var(--cp-hero-muted);font-size:14px;font-weight:500;line-height:1.7;letter-spacing:0;text-align:left}
+        .lab-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+        .lab-primary-action,.lab-secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 20px;border-radius:2px;font-family:var(--font);font-size:12px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+        .lab-primary-action{border:1px solid var(--cp-brand);background:var(--cp-brand);color:#05070b;box-shadow:0 10px 34px rgba(85,215,255,.16)}
+        .lab-primary-action:hover{border-color:var(--cp-brand-hover);background:var(--cp-brand-hover);box-shadow:0 14px 44px rgba(85,215,255,.25)}
+        .lab-secondary-action{border:1px solid var(--cp-line-strong);background:rgba(13,17,24,.6);color:var(--cp-hero-text)}
         .lab-secondary-action:hover{border-color:var(--cp-brand);background:var(--cp-brand-soft);color:var(--cp-hero-text)}
-        .lab-hero-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(242,239,232,.13)}
-        .lab-hero-telemetry>div{padding-left:12px;border-left:2px solid rgba(242,239,232,.16)}
+        .lab-hero-telemetry{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin-top:34px;padding-top:20px;border-top:1px solid var(--cp-line)}
+        .lab-hero-telemetry>div{padding-left:11px;border-left:1px solid var(--cp-line-strong)}
         .lab-hero-telemetry>div:first-child{border-left-color:var(--cp-brand)}
         .lab-hero-telemetry dt{color:var(--cp-hero-muted);font-size:10px;font-weight:600}
-        .lab-hero-telemetry dd{margin-top:5px;color:var(--cp-hero-text);font-size:11px;font-weight:800;line-height:1.35}
-        .lab-hero-visual{position:relative;min-width:0;min-height:480px;overflow:hidden;border-left:1px solid rgba(242,239,232,.13);background:#0c0e11}
-        .lab-hero-visual::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0,transparent 23px,rgba(255,255,255,.018) 24px,transparent 25px);pointer-events:none}
-        .lab-hero-visual::after{content:'';position:absolute;right:-72px;bottom:88px;width:300px;height:20px;background:var(--cp-brand);transform:rotate(-45deg);opacity:.9;pointer-events:none}
-        .visual-coordinate{position:absolute;z-index:5;color:#77818d;font-size:9px;font-weight:700;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
-        .coordinate-top{top:22px;left:24px}
-        .coordinate-bottom{right:24px;bottom:20px;text-align:right}
-        .performance-art{position:absolute;inset:38px 2px 24px;width:calc(100% - 4px);height:calc(100% - 62px);animation:cpArtIn .7s .08s ease both}
-        .performance-stamp{position:absolute;right:22px;top:52px;z-index:6;display:flex;align-items:center;gap:8px;padding:8px 10px;border-left:3px solid var(--cp-brand);background:#15181d;color:var(--cp-hero-text)}
-        .performance-stamp strong{font-family:var(--font-display);font-size:28px;font-weight:900;line-height:1}
+        .lab-hero-telemetry dd{margin-top:6px;color:var(--cp-hero-text);font-size:10px;font-weight:800;line-height:1.45}
+        .lab-hero-visual{position:relative;min-width:0;min-height:640px;overflow:hidden;border-left:1px solid var(--cp-line);background:radial-gradient(circle at 54% 40%,#142b3a 0,#080d15 43%,#04060a 78%);outline:none}
+        .lab-hero-visual::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(255,255,255,.035),transparent 32%);pointer-events:none}
+        .lab-hero-visual::after{content:'';position:absolute;right:-80px;bottom:110px;z-index:1;width:320px;height:2px;background:linear-gradient(90deg,transparent,var(--cp-brand));transform:rotate(-45deg);opacity:.55;pointer-events:none}
+        .hero-3d-stage:focus-visible{outline:2px solid var(--cp-brand);outline-offset:-5px}
+        .hero-3d-mount{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .55s ease}
+        .hero-3d-mount canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+        .hero-3d-mount canvas:active{cursor:grabbing}
+        .hero-3d-stage.is-ready .hero-3d-mount{opacity:1}
+        .performance-art{position:absolute;inset:44px 2px 48px;z-index:2;width:calc(100% - 4px);height:calc(100% - 92px);animation:cpArtIn .7s .08s ease both;transition:opacity .35s,visibility .35s}
+        .hero-3d-stage.is-ready .hero-3d-fallback{display:none;opacity:0;visibility:hidden}
+        .hero-3d-mode{position:absolute;top:24px;left:24px;z-index:6;display:flex;align-items:center;gap:8px;color:var(--cp-hero-text);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+        .hero-3d-mode i{width:7px;height:7px;border:1px solid var(--cp-brand);border-radius:50%;background:var(--cp-brand);box-shadow:0 0 14px rgba(85,215,255,.8)}
+        .performance-stamp{position:absolute;right:24px;top:22px;z-index:6;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--cp-line-strong);background:rgba(5,7,11,.66);backdrop-filter:blur(12px);color:var(--cp-hero-text)}
+        .performance-stamp strong{color:var(--cp-brand);font-family:var(--font-display);font-size:28px;font-weight:900;line-height:1}
         .performance-stamp span{max-width:54px;color:var(--cp-hero-muted);font-size:8px;font-weight:700;line-height:1.35;text-transform:uppercase}
+        .hero-3d-loader{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--cp-hero-muted);font-size:11px;font-weight:700;pointer-events:none;transition:opacity .3s}
+        .hero-3d-loader>span{width:18px;height:18px;border:2px solid var(--cp-line-strong);border-top-color:var(--cp-brand);border-radius:50%;animation:cp3dSpin .8s linear infinite}
+        .hero-3d-stage.is-ready .hero-3d-loader,.hero-3d-stage.is-fallback .hero-3d-loader{opacity:0;visibility:hidden}
+        .hero-3d-controls{position:absolute;right:24px;bottom:22px;left:24px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s}
+        .hero-3d-stage.is-ready .hero-3d-controls{opacity:1;visibility:visible}
+        .hero-3d-hint{display:flex;align-items:center;gap:8px;color:var(--cp-hero-muted);font-size:10px;font-weight:600}
+        .hero-3d-hint svg{width:17px;height:17px;color:var(--cp-brand)}
+        .hero-3d-reset{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--cp-line-strong);border-radius:2px;background:rgba(5,7,11,.72);color:var(--cp-hero-text);font-family:var(--font);font-size:10px;font-weight:700;cursor:pointer;backdrop-filter:blur(10px)}
+        .hero-3d-reset:hover{border-color:var(--cp-brand);color:var(--cp-brand)}
+        .hero-3d-reset svg{width:14px;height:14px}
+        .hero-3d-stage.is-fallback .hero-3d-mode{display:none}
+        @keyframes cp3dSpin{to{transform:rotate(360deg)}}
 
         /* Seções e ações de compra */
         .lab-console,.lab-utilities,.catalog-shell{margin-top:48px}
@@ -853,12 +870,12 @@
         .pdf-catalog-btn,.promo-button{align-self:stretch;min-height:92px;margin:0;padding:16px 18px;border:1px solid var(--cp-line);background:var(--cp-surface)}
         .pdf-catalog-btn::before,.promo-button::before{display:none}
         .pdf-catalog-btn:hover,.promo-button:hover{border-color:var(--cp-brand);box-shadow:none;transform:none}
-        .pdf-icon-wrap{width:46px;height:46px;border-radius:2px;background:var(--cp-brand-soft);border:1px solid rgba(255,90,54,.35);box-shadow:none}
+        .pdf-icon-wrap{width:46px;height:46px;border-radius:2px;background:var(--cp-brand-soft);border:1px solid rgba(85,215,255,.35);box-shadow:none}
         .pdf-icon-wrap svg{color:var(--cp-brand)}
         .pdf-btn-title{color:var(--cp-text);font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.05;letter-spacing:0;text-shadow:none;text-transform:uppercase}
         .pdf-btn-subtitle{margin-top:5px;color:var(--cp-muted);font-size:10px}
         .pdf-btn-arrow{color:var(--cp-brand)}
-        .promo-button{border-color:rgba(255,90,54,.5);background:#1b1412}
+        .promo-button{border-color:rgba(255,138,61,.5);background:#1b1412}
         .promo-emoji{font-size:26px}
         .promo-title{color:var(--cp-text);font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:.03em}
         .promo-subtitle{margin-top:4px;color:#c4b4af;font-size:10px;line-height:1.4}
@@ -886,12 +903,12 @@
         .info-banner{justify-content:flex-start;gap:10px;margin-bottom:10px;padding:12px 14px;border-radius:3px;font-size:11px;line-height:1.45;text-align:left}
         .info-banner.neutral{border:1px solid var(--cp-line);background:var(--cp-surface);color:var(--cp-muted)}
         .info-banner.neutral .info-banner-icon{color:var(--cp-brand)}
-        .info-banner.warning{border:1px solid rgba(255,90,54,.4);background:var(--cp-brand-soft);color:var(--cp-text)}
-        .info-banner.warning .info-banner-icon{color:var(--cp-brand)}
+        .info-banner.warning{border:1px solid rgba(255,138,61,.4);background:rgba(255,138,61,.07);color:var(--cp-text)}
+        .info-banner.warning .info-banner-icon{color:var(--cp-brand-secondary)}
         .categories-list{gap:10px}
         .category-card{border:1px solid var(--cp-line)!important;border-radius:3px;background:var(--cp-surface)!important;box-shadow:none}
         .category-card:hover{border-color:var(--cp-line-strong)!important}
-        .category-card.open{border-color:rgba(255,90,54,.55)!important}
+        .category-card.open{border-color:rgba(85,215,255,.55)!important}
         .category-card-header{padding:16px 18px}
         .category-card-header:hover{background:var(--cp-surface-2)}
         .category-left{gap:14px}
@@ -909,7 +926,7 @@
         .category-sort-select:focus{border-color:var(--cp-brand);box-shadow:0 0 0 3px var(--cp-brand-soft)}
         .product-item{gap:12px;padding:10px;border:1px solid var(--cp-line);border-radius:2px;background:var(--cp-surface)}
         .product-item:hover{border-color:var(--cp-brand);background:var(--cp-surface-2);transform:none}
-        .product-item.has-promo{border-color:rgba(255,90,54,.45);background:var(--cp-surface)}
+        .product-item.has-promo{border-color:rgba(255,138,61,.45);background:var(--cp-surface)}
         .product-item.has-promo:hover{border-color:var(--cp-brand);background:var(--cp-surface-2)}
         .product-thumb{width:56px;height:56px;border:1px solid var(--cp-line);border-radius:2px;object-fit:contain;background:#0c0e11}
         .product-name{color:var(--cp-text);font-size:13px;font-weight:700}
@@ -918,7 +935,7 @@
         .product-price.promo-price{color:#ffb15c;text-shadow:none}
         .product-old-price{color:var(--cp-muted);font-size:9px}
         .product-promo-tag{top:-5px;left:-5px;border-radius:2px;background:var(--cp-brand);font-size:8px;box-shadow:none}
-        .promo-countdown{border-radius:2px;background:#351814;border-color:rgba(255,90,54,.5);color:#ff9a82}
+        .promo-countdown{border-radius:2px;background:#351f14;border-color:rgba(255,138,61,.5);color:#ffbd93}
 
         /* Rodapé fixo */
         .store-footer{background:var(--cp-header);border-top:1px solid var(--cp-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -996,23 +1013,24 @@
 
         /* Tema claro mantém o hero escuro como assinatura da marca */
         html[data-theme="light"]{
-            --cp-bg:#ecebe6;
-            --cp-surface:#f8f7f3;
-            --cp-surface-2:#e2e3df;
-            --cp-header:rgba(248,247,243,.96);
-            --cp-text:#17191d;
-            --cp-muted:#545d67;
-            --cp-line:rgba(23,25,29,.14);
-            --cp-line-strong:rgba(23,25,29,.25);
-            --cp-brand:#d94320;
-            --cp-brand-hover:#bc3415;
-            --cp-brand-soft:rgba(217,67,32,.10);
+            --cp-bg:#eef2f5;
+            --cp-surface:#ffffff;
+            --cp-surface-2:#e2e9ee;
+            --cp-header:rgba(255,255,255,.96);
+            --cp-text:#111820;
+            --cp-muted:#526170;
+            --cp-line:rgba(17,24,32,.14);
+            --cp-line-strong:rgba(17,24,32,.25);
+            --cp-brand:#00748d;
+            --cp-brand-hover:#005c72;
+            --cp-brand-soft:rgba(0,116,141,.10);
         }
         html[data-theme="light"] body{background:var(--cp-bg);color:var(--cp-text)}
+        html[data-theme="light"] .lab-hero{--cp-brand:#55d7ff;--cp-brand-hover:#9beaff;--cp-brand-soft:rgba(85,215,255,.10);--cp-line:rgba(148,180,215,.16);--cp-line-strong:rgba(148,180,215,.30)}
         html[data-theme="light"] .store-header,html[data-theme="light"] .store-footer{background:var(--cp-header)}
         html[data-theme="light"] .header-brand .store-logo{padding:4px 7px;border-radius:2px;background:#101216}
-        html[data-theme="light"] .lab-primary-action,html[data-theme="light"] .product-add-btn,html[data-theme="light"] .cart-checkout-btn,html[data-theme="light"] .age-gate-yes{color:#fff}
-        html[data-theme="light"] .lab-hero-title span{color:#0b0c0f;background:#ff5a36}
+        html[data-theme="light"] .lab-primary-action{color:#05070b}
+        html[data-theme="light"] .product-add-btn,html[data-theme="light"] .cart-checkout-btn,html[data-theme="light"] .age-gate-yes{color:#fff}
         html[data-theme="light"] .lab-secondary-action{color:var(--cp-hero-text)}
         html[data-theme="light"] .promo-button{background:#eee2dc}
         html[data-theme="light"] .promo-subtitle{color:#66544e}
@@ -1033,12 +1051,14 @@
 
         @media (max-width:1000px){
             .lab-nav{display:none}
-            .lab-hero{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}
-            .lab-hero-copy{padding:36px}
-            .lab-hero-title{font-size:clamp(3.6rem,7.8vw,4.8rem)}
+            .lab-hero{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr)}
+            .lab-hero-copy{padding:36px 28px 36px 36px}
+            .lab-hero-title{font-size:clamp(4rem,8.4vw,5.2rem)}
             .performance-stamp{right:16px}
+            .hero-3d-mode{left:18px}
+            .hero-3d-controls{right:18px;left:18px}
         }
-        @media (max-width:720px){
+        @media (max-width:820px){
             .store-header-inner{padding:10px 12px}
             .store-header-top{gap:8px;margin-bottom:10px}
             .header-brand{gap:9px}
@@ -1052,8 +1072,9 @@
             .store-main{padding:16px 12px 104px}
             .lab-hero{display:block;min-height:0;margin-bottom:32px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
             .lab-hero-copy{padding:30px 24px}
-            .lab-hero-visual{display:none}
-            .lab-hero-title{font-size:clamp(3.4rem,13.5vw,5rem)}
+            .lab-hero-visual{display:block;min-height:390px;height:390px;border-top:1px solid var(--cp-line);border-left:0}
+            .performance-art{inset:20px 26px 42px;width:calc(100% - 52px);height:calc(100% - 62px)}
+            .lab-hero-title{font-size:clamp(4rem,14vw,5.4rem)}
             .lab-hero .hero-tagline{margin-top:20px;font-size:13px}
             .lab-brand-lockup{margin:22px 0 20px}
             .lab-hero-telemetry{margin-top:26px}
@@ -1068,6 +1089,10 @@
         }
         @media (max-width:480px){
             .lab-hero-copy{padding:26px 18px}
+            .lab-hero-visual{min-height:350px;height:350px}
+            .hero-3d-mode{top:18px;left:18px}
+            .hero-3d-controls{right:18px;bottom:16px;left:18px}
+            .performance-stamp{top:16px;right:16px}
             .lab-hero-status{font-size:10px}
             .lab-hero-status>span:last-child{display:none}
             .lab-brand-lockup{gap:12px}
@@ -1115,6 +1140,9 @@
             .header-actions{gap:3px}
             .header-actions .theme-toggle-btn,.header-actions .favorites-btn,.header-actions .cart-btn,.header-actions .notification-badge-btn{width:30px;height:30px}
             .lab-hero-title{font-size:2.85rem}
+            .lab-hero-visual{min-height:320px;height:320px}
+            .hero-3d-hint{font-size:9px}
+            .hero-3d-reset{padding:7px 8px;font-size:9px}
             .quick-links-grid,.social-grid{grid-template-columns:1fr}
         }
         @media (prefers-reduced-motion:reduce){
@@ -1227,23 +1255,23 @@
                     alt="Centralpremium" class="hero-logo" id="heroLogo">
                     <span>Anabolizantes &amp;<br>performance</span>
                 </div>
-                <h1 class="lab-hero-title" id="labHeroTitle">Performance.<br>Para quem<br><span>treina sério.</span></h1>
+                <h1 class="lab-hero-title" id="labHeroTitle">Força.<br>Em cada<br>escolha.</h1>
                 <p class="hero-tagline" id="heroTagline">As melhores marcas do mundo você encontra aqui.</p>
                 <div class="lab-hero-actions">
                     <a class="lab-primary-action" href="#catalogo">Explorar o catálogo <span aria-hidden="true">↓</span></a>
                     <button class="lab-secondary-action" id="heroWhatsAppBtn" type="button">Falar com o representante</button>
                 </div>
                 <dl class="lab-hero-telemetry">
-                    <div><dt>Catálogo</dt><dd>Multi-marcas</dd></div>
+                    <div><dt>Catálogo</dt><dd>Marcas nacionais e importadas</dd></div>
                     <div><dt>Pedido</dt><dd>Direto no WhatsApp</dd></div>
-                    <div><dt>Atendimento</dt><dd>Direto e humano</dd></div>
+                    <div><dt>Atendimento</dt><dd>Com representante</dd></div>
                 </dl>
             </div>
-            <div class="lab-hero-visual" aria-hidden="true">
-                <span class="visual-coordinate coordinate-top">Anabolizantes / treino / performance</span>
-                <span class="visual-coordinate coordinate-bottom">Centralpremium — catálogo 18+</span>
+            <div class="lab-hero-visual hero-3d-stage" id="hero3dStage" data-state="loading" role="group" aria-label="Cena tridimensional com frasco e anilhas. Arraste para girar ou use as setas do teclado." tabindex="0">
+                <div class="hero-3d-mount" id="hero3dMount" aria-hidden="true"></div>
+                <span class="hero-3d-mode"><i aria-hidden="true"></i>3D interativo</span>
                 <div class="performance-stamp"><strong>18+</strong><span>Conteúdo adulto</span></div>
-                <svg class="performance-art" viewBox="0 0 520 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="performance-art hero-3d-fallback" aria-hidden="true" viewBox="0 0 520 560" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="cpSteel" x1="90" y1="90" x2="390" y2="430" gradientUnits="userSpaceOnUse">
                             <stop stop-color="#4B535D"/>
@@ -1276,14 +1304,14 @@
                         <circle cx="232" cy="260" r="150" fill="url(#cpSteel)" stroke="#616B75" stroke-width="3"/>
                         <circle cx="232" cy="260" r="123" fill="#171A1F" stroke="#30363E" stroke-width="12"/>
                         <circle cx="232" cy="260" r="105" stroke="#242A31" stroke-width="2"/>
-                        <path d="M116 164A150 150 0 0 1 330 139" stroke="#FF5A36" stroke-width="12" stroke-linecap="square"/>
+                        <path d="M116 164A150 150 0 0 1 330 139" stroke="#55D7FF" stroke-width="12" stroke-linecap="square"/>
                         <path d="M342 372A150 150 0 0 1 288 399" stroke="#77828D" stroke-width="4"/>
                         <circle cx="232" cy="260" r="40" fill="#090B0E" stroke="#7B8791" stroke-width="8"/>
                         <circle cx="232" cy="260" r="22" fill="#14181D" stroke="#252C33" stroke-width="3"/>
-                        <text x="232" y="166" text-anchor="middle" fill="#F2EFE8" font-family="Barlow Condensed, sans-serif" font-size="48" font-weight="900">20</text>
+                        <text x="232" y="166" text-anchor="middle" fill="#F2EFE8" font-family="Saira Condensed, sans-serif" font-size="48" font-weight="900">20</text>
                         <text x="232" y="192" text-anchor="middle" fill="#8E99A4" font-family="Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="4">KG</text>
-                        <text x="232" y="376" text-anchor="middle" fill="#F2EFE8" font-family="Barlow Condensed, sans-serif" font-size="21" font-weight="700" letter-spacing="3">CENTRALPREMIUM</text>
-                        <path d="M158 226H184M280 294H306" stroke="#FF5A36" stroke-width="5"/>
+                        <text x="232" y="376" text-anchor="middle" fill="#F2EFE8" font-family="Saira Condensed, sans-serif" font-size="21" font-weight="700" letter-spacing="3">CENTRALPREMIUM</text>
+                        <path d="M158 226H184M280 294H306" stroke="#55D7FF" stroke-width="5"/>
                     </g>
 
                     <g filter="url(#cpShadow)">
@@ -1293,15 +1321,26 @@
                         <path d="M328 230H402L415 254V411C415 426 403 438 388 438H342C327 438 315 426 315 411V254L328 230Z" fill="url(#cpGlass)" stroke="#E2E5E6" stroke-opacity=".72" stroke-width="2"/>
                         <path d="M328 244V404C328 416 334 423 344 426" stroke="white" stroke-opacity=".72" stroke-width="5" stroke-linecap="round"/>
                         <path d="M315 284H415V388H315V284Z" fill="#F2EFE8"/>
-                        <path d="M315 284H415V303H315V284Z" fill="#FF5A36"/>
-                        <text x="365" y="354" text-anchor="middle" fill="#111318" font-family="Barlow Condensed, sans-serif" font-size="54" font-weight="900">CP</text>
+                        <path d="M315 284H415V303H315V284Z" fill="#55D7FF"/>
+                        <text x="365" y="354" text-anchor="middle" fill="#111318" font-family="Saira Condensed, sans-serif" font-size="54" font-weight="900">CP</text>
                         <text x="365" y="374" text-anchor="middle" fill="#3C434A" font-family="Manrope, sans-serif" font-size="9" font-weight="800" letter-spacing="1.5">PERFORMANCE</text>
                         <path d="M331 399H399" stroke="#78838C" stroke-width="2"/>
                     </g>
 
-                    <path d="M66 106H106M86 86V126" stroke="#FF5A36" stroke-width="3"/>
+                    <path d="M66 106H106M86 86V126" stroke="#55D7FF" stroke-width="3"/>
                     <path d="M434 412H474M454 392V432" stroke="#525D68" stroke-width="2"/>
                 </svg>
+                <div class="hero-3d-loader" id="hero3dLoader" role="status"><span aria-hidden="true"></span>Preparando a experiência 3D</div>
+                <div class="hero-3d-controls">
+                    <span class="hero-3d-hint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 6v4"/></svg>
+                        Arraste para girar
+                    </span>
+                    <button class="hero-3d-reset" id="hero3dReset" type="button" aria-label="Restaurar posição inicial do objeto 3D">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                        Resetar
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -4087,7 +4126,7 @@ if ('serviceWorker' in navigator) {
         document.documentElement.setAttribute('data-theme', theme);
         try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#eef2f7' : '#09090b');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#eef2f5' : '#05070b');
     }
     function getCurrentTheme() {
         return document.documentElement.getAttribute('data-theme') || 'dark';
@@ -6016,6 +6055,411 @@ if ('serviceWorker' in navigator) {
         clearFavorites: clearFavorites,
         shareCurrentProduct: shareCurrentProduct
     };
+})();
+</script>
+<script type="module">
+// Experiência 3D isolada do catálogo: nenhuma falha de WebGL/CDN interrompe a loja.
+(function () {
+    const stage = document.getElementById('hero3dStage');
+    const mount = document.getElementById('hero3dMount');
+    const resetButton = document.getElementById('hero3dReset');
+    if (!stage || !mount || !resetButton) return;
+
+    let animationFrame = 0;
+    function useFallback(error) {
+        cancelAnimationFrame(animationFrame);
+        stage.classList.remove('is-ready');
+        stage.classList.add('is-fallback');
+        stage.dataset.state = 'fallback';
+        mount.replaceChildren();
+        if (error) console.warn('Experiência 3D indisponível; ilustração local ativada.', error);
+    }
+
+    async function start() {
+        let timeout;
+        try {
+            const THREE = await Promise.race([
+                import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),
+                new Promise((_, reject) => {
+                    timeout = setTimeout(() => reject(new Error('Tempo limite ao carregar o 3D.')), 15000);
+                })
+            ]);
+            clearTimeout(timeout);
+            buildScene(THREE);
+        } catch (error) {
+            clearTimeout(timeout);
+            useFallback(error);
+        }
+    }
+
+    function buildScene(THREE) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.22;
+        renderer.shadowMap.enabled = false;
+        renderer.domElement.setAttribute('aria-hidden', 'true');
+        mount.replaceChildren(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+        const root = new THREE.Group();
+        scene.add(root);
+
+        // Estúdio de reflexos gerado localmente, sem imagens ou modelos externos.
+        function createStudioEnvironment() {
+            const faces = Array.from({ length: 6 }, (_, index) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 256;
+                const ctx = canvas.getContext('2d');
+                const gradient = ctx.createLinearGradient(0, 0, 256, 256);
+                gradient.addColorStop(0, index === 2 ? '#d8f3ff' : '#33414f');
+                gradient.addColorStop(0.28, '#111923');
+                gradient.addColorStop(1, '#03060a');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 256, 256);
+                ctx.fillStyle = index % 2 ? 'rgba(160,225,255,.72)' : 'rgba(255,255,255,.88)';
+                ctx.fillRect(index % 2 ? 188 : 24, 20, index % 2 ? 18 : 34, 190);
+                ctx.fillStyle = 'rgba(85,215,255,.2)';
+                ctx.fillRect(0, 212, 256, 5);
+                return canvas;
+            });
+            const texture = new THREE.CubeTexture(faces);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.needsUpdate = true;
+            return texture;
+        }
+        scene.environment = createStudioEnvironment();
+
+        const steel = new THREE.MeshStandardMaterial({
+            color: 0x8d9aa7, metalness: 0.96, roughness: 0.2,
+            envMapIntensity: 1.8
+        });
+        const darkSteel = new THREE.MeshStandardMaterial({
+            color: 0x141c25, metalness: 0.88, roughness: 0.3,
+            envMapIntensity: 1.35
+        });
+        const blackMetal = new THREE.MeshStandardMaterial({
+            color: 0x070b10, metalness: 0.76, roughness: 0.26
+        });
+        const cyanMetal = new THREE.MeshStandardMaterial({
+            color: 0x55d7ff, metalness: 0.7, roughness: 0.24,
+            emissive: 0x0b3b4b, emissiveIntensity: 0.32
+        });
+
+        function mesh(geometry, material, parent, position) {
+            const object = new THREE.Mesh(geometry, material);
+            if (position) object.position.set(...position);
+            (parent || root).add(object);
+            return object;
+        }
+
+        // Frasco de vidro com ombro, gargalo, líquido e tampa serrilhada.
+        const bottle = new THREE.Group();
+        bottle.position.set(0.8, -0.14, 0.85);
+        bottle.rotation.set(0.02, -0.24, -0.045);
+        root.add(bottle);
+
+        const profile = [
+            [0, -1.46], [0.61, -1.46], [0.71, -1.4], [0.76, -1.27],
+            [0.76, 0.32], [0.73, 0.51], [0.62, 0.7], [0.43, 0.86],
+            [0.39, 0.96], [0.39, 1.18], [0, 1.18]
+        ].map(point => new THREE.Vector2(point[0], point[1]));
+        const glass = new THREE.MeshPhysicalMaterial({
+            color: 0xd8f3ff, metalness: 0, roughness: 0.08,
+            transmission: 0.66, transparent: true, opacity: 0.58,
+            thickness: 0.22, ior: 1.46, envMapIntensity: 1.65,
+            clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide
+        });
+        const glassBody = mesh(new THREE.LatheGeometry(profile, 96), glass, bottle);
+        glassBody.renderOrder = 3;
+
+        const liquidMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x157a9c, metalness: 0.05, roughness: 0.14,
+            transmission: 0.25, transparent: true, opacity: 0.86,
+            thickness: 0.5, envMapIntensity: 1.1
+        });
+        mesh(new THREE.CylinderGeometry(0.665, 0.665, 1.48, 64), liquidMaterial, bottle, [0, -0.63, 0]);
+        const liquidSurface = mesh(new THREE.CircleGeometry(0.665, 64), liquidMaterial, bottle, [0, 0.11, 0]);
+        liquidSurface.rotation.x = -Math.PI / 2;
+
+        function labelTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1536;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#edf3f6';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#55d7ff';
+            ctx.fillRect(0, 0, canvas.width, 36);
+            ctx.fillStyle = '#101820';
+            ctx.fillRect(0, 454, canvas.width, 58);
+            for (const offset of [0, 768]) {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#111820';
+                ctx.font = '900 110px "Saira Condensed", sans-serif';
+                ctx.fillText('CENTRAL', offset + 384, 190, 650);
+                ctx.font = '900 105px "Saira Condensed", sans-serif';
+                ctx.fillText('PREMIUM', offset + 384, 294, 650);
+                ctx.fillStyle = '#31768b';
+                ctx.font = '700 25px Manrope, sans-serif';
+                ctx.fillText('P E R F O R M A N C E', offset + 384, 360);
+                ctx.fillStyle = '#101820';
+                ctx.font = '800 20px Manrope, sans-serif';
+                ctx.fillText('FORÇA EM CADA ESCOLHA', offset + 384, 491);
+                ctx.fillStyle = '#55d7ff';
+                ctx.fillRect(offset + 78, 395, 612, 4);
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.offset.x = -0.25;
+            texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            return texture;
+        }
+        const labelMaterial = new THREE.MeshStandardMaterial({
+            map: labelTexture(), roughness: 0.48, metalness: 0.04
+        });
+        const label = mesh(new THREE.CylinderGeometry(0.773, 0.773, 1.08, 96, 1, true), labelMaterial, bottle, [0, -0.4, 0]);
+        label.rotation.y = 0.56;
+        label.renderOrder = 4;
+
+        mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.56, 64), darkSteel, bottle, [0, 1.37, 0]);
+        mesh(new THREE.CylinderGeometry(0.45, 0.47, 0.055, 64), steel, bottle, [0, 1.68, 0]);
+        for (let i = 0; i < 36; i++) {
+            const angle = i / 36 * Math.PI * 2;
+            const ridge = mesh(new THREE.BoxGeometry(0.035, 0.43, 0.055), steel, bottle);
+            ridge.position.set(Math.sin(angle) * 0.475, 1.37, Math.cos(angle) * 0.475);
+            ridge.rotation.y = angle;
+        }
+        const capBand = mesh(new THREE.TorusGeometry(0.472, 0.022, 10, 72), cyanMetal, bottle, [0, 1.12, 0]);
+        capBand.rotation.x = Math.PI / 2;
+
+        // Barra olímpica e anilhas com centro vazado, aros e marcações.
+        const barbell = new THREE.Group();
+        barbell.position.set(-0.25, -1.02, -0.7);
+        barbell.rotation.set(0.04, 1.05, -0.13);
+        root.add(barbell);
+        const bar = mesh(new THREE.CylinderGeometry(0.075, 0.075, 5.8, 32), steel, barbell);
+        bar.rotation.z = Math.PI / 2;
+        for (const side of [-1, 1]) {
+            const collar = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.45, 40), steel, barbell, [side * 1.42, 0, 0]);
+            collar.rotation.z = Math.PI / 2;
+            const plate = mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.32, 96), darkSteel, barbell, [side * 1.92, 0, 0]);
+            plate.rotation.z = Math.PI / 2;
+            const innerPlate = mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.345, 96), blackMetal, barbell, [side * 1.92, 0, 0]);
+            innerPlate.rotation.z = Math.PI / 2;
+            const hub = mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.37, 48), blackMetal, barbell, [side * 1.92, 0, 0]);
+            hub.rotation.z = Math.PI / 2;
+            for (const face of [-1, 1]) {
+                const outerRing = mesh(new THREE.TorusGeometry(1.1, 0.026, 10, 96), steel, barbell, [side * 1.92 + face * 0.17, 0, 0]);
+                outerRing.rotation.y = Math.PI / 2;
+                const innerRing = mesh(new THREE.TorusGeometry(0.29, 0.025, 10, 64), steel, barbell, [side * 1.92 + face * 0.19, 0, 0]);
+                innerRing.rotation.y = Math.PI / 2;
+            }
+            const accentRing = mesh(new THREE.TorusGeometry(0.97, 0.018, 8, 96), cyanMetal, barbell, [side * 1.92 + 0.185, 0, 0]);
+            accentRing.rotation.y = Math.PI / 2;
+        }
+
+        function plateTextTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, 512, 512);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#dce8ef';
+            ctx.font = '900 150px "Saira Condensed", sans-serif';
+            ctx.fillText('20', 256, 170);
+            ctx.fillStyle = '#7f96a8';
+            ctx.font = '700 44px Manrope, sans-serif';
+            ctx.fillText('KG', 256, 222);
+            ctx.fillStyle = '#dce8ef';
+            ctx.font = '800 34px "Saira Condensed", sans-serif';
+            ctx.fillText('CENTRALPREMIUM', 256, 400, 410);
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            return texture;
+        }
+        const plateTextMaterial = new THREE.MeshBasicMaterial({
+            map: plateTextTexture(), transparent: true, depthWrite: false,
+            side: THREE.DoubleSide, toneMapped: false
+        });
+        for (const side of [-1, 1]) {
+            const text = mesh(new THREE.PlaneGeometry(1.9, 1.9), plateTextMaterial, barbell, [side * 2.095, 0, 0]);
+            text.rotation.y = side * Math.PI / 2;
+        }
+
+        // Palco circular e grade de profundidade.
+        const platform = mesh(
+            new THREE.CylinderGeometry(3.15, 3.3, 0.14, 96),
+            new THREE.MeshStandardMaterial({ color: 0x0a1018, metalness: 0.76, roughness: 0.3 }),
+            root, [0, -1.82, 0]
+        );
+        const platformRing = mesh(new THREE.TorusGeometry(3.14, 0.018, 8, 128), cyanMetal, root, [0, -1.735, 0]);
+        platformRing.rotation.x = Math.PI / 2;
+        const grid = new THREE.GridHelper(12, 28, 0x55d7ff, 0x284151);
+        grid.position.y = -1.91;
+        grid.material.transparent = true;
+        grid.material.opacity = 0.2;
+        root.add(grid);
+
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = shadowCanvas.height = 256;
+        const shadowCtx = shadowCanvas.getContext('2d');
+        const shadowGradient = shadowCtx.createRadialGradient(128, 128, 12, 128, 128, 126);
+        shadowGradient.addColorStop(0, 'rgba(0,0,0,.82)');
+        shadowGradient.addColorStop(0.55, 'rgba(0,0,0,.38)');
+        shadowGradient.addColorStop(1, 'rgba(0,0,0,0)');
+        shadowCtx.fillStyle = shadowGradient;
+        shadowCtx.fillRect(0, 0, 256, 256);
+        const shadow = mesh(
+            new THREE.PlaneGeometry(6.8, 6.8),
+            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }),
+            root, [0, -1.725, 0]
+        );
+        shadow.rotation.x = -Math.PI / 2;
+
+        scene.add(new THREE.HemisphereLight(0xbfeaff, 0x080b10, 1.35));
+        const key = new THREE.DirectionalLight(0xffffff, 4.2);
+        key.position.set(-3, 6, 5);
+        scene.add(key);
+        const rim = new THREE.PointLight(0x55d7ff, 42, 16, 2);
+        rim.position.set(4, 2, -2);
+        scene.add(rim);
+        const warm = new THREE.PointLight(0xff8a3d, 16, 12, 2);
+        warm.position.set(-4, 0, 2);
+        scene.add(warm);
+        const front = new THREE.PointLight(0xc5efff, 22, 14, 2);
+        front.position.set(0, 0, 5);
+        scene.add(front);
+
+        const initial = { x: -0.035, y: -0.32 };
+        const target = { ...initial };
+        const current = { ...initial };
+        let dragging = false;
+        let pointerX = 0;
+        let pointerY = 0;
+        let inViewport = true;
+        let dirty = true;
+        let lastTime = 0;
+        let lastFrame = 0;
+
+        function reset() {
+            target.x = initial.x;
+            target.y = initial.y;
+            dirty = true;
+        }
+        function resize() {
+            const width = Math.max(1, mount.clientWidth);
+            const height = Math.max(1, mount.clientHeight);
+            const aspect = width / height;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 720 ? 1.5 : 1.75));
+            renderer.setSize(width, height, false);
+            camera.aspect = aspect;
+            camera.position.set(0, 0.35, aspect < 1.06 ? 10.5 : aspect > 1.5 ? 8.6 : 9.35);
+            camera.lookAt(0, -0.12, 0);
+            camera.updateProjectionMatrix();
+            dirty = true;
+        }
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(mount);
+        const intersectionObserver = new IntersectionObserver(entries => {
+            inViewport = entries[0] ? entries[0].isIntersecting : true;
+            if (inViewport) dirty = true;
+        }, { rootMargin: '100px' });
+        intersectionObserver.observe(stage);
+
+        renderer.domElement.addEventListener('pointerdown', event => {
+            if (event.button !== 0) return;
+            dragging = true;
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+            renderer.domElement.setPointerCapture(event.pointerId);
+            stage.focus({ preventScroll: true });
+        });
+        renderer.domElement.addEventListener('pointermove', event => {
+            if (!dragging) return;
+            const dx = event.clientX - pointerX;
+            const dy = event.clientY - pointerY;
+            if (event.pointerType === 'mouse' || Math.abs(dx) > Math.abs(dy)) event.preventDefault();
+            target.y += dx * 0.008;
+            target.x = THREE.MathUtils.clamp(target.x + dy * 0.004, -0.35, 0.3);
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+            dirty = true;
+        });
+        function endDrag(event) {
+            dragging = false;
+            if (event && renderer.domElement.hasPointerCapture(event.pointerId)) {
+                renderer.domElement.releasePointerCapture(event.pointerId);
+            }
+        }
+        renderer.domElement.addEventListener('pointerup', endDrag);
+        renderer.domElement.addEventListener('pointercancel', endDrag);
+        renderer.domElement.addEventListener('lostpointercapture', () => { dragging = false; });
+
+        stage.addEventListener('keydown', event => {
+            const step = event.shiftKey ? 0.35 : 0.16;
+            if (event.key === 'ArrowLeft') target.y -= step;
+            else if (event.key === 'ArrowRight') target.y += step;
+            else if (event.key === 'ArrowUp') target.x = Math.max(-0.35, target.x - step * 0.45);
+            else if (event.key === 'ArrowDown') target.x = Math.min(0.3, target.x + step * 0.45);
+            else if (event.key === 'Home') reset();
+            else return;
+            event.preventDefault();
+            dirty = true;
+        });
+        resetButton.addEventListener('click', reset);
+        reducedMotion.addEventListener('change', () => { dirty = true; });
+        document.addEventListener('visibilitychange', () => {
+            lastTime = 0;
+            if (!document.hidden) dirty = true;
+        });
+        renderer.domElement.addEventListener('webglcontextlost', event => {
+            event.preventDefault();
+            resizeObserver.disconnect();
+            intersectionObserver.disconnect();
+            useFallback(new Error('Contexto WebGL interrompido.'));
+        });
+
+        function animate(time) {
+            animationFrame = requestAnimationFrame(animate);
+            if (document.hidden || !inViewport) return;
+            const fpsInterval = window.innerWidth < 720 ? 1000 / 30 : 1000 / 45;
+            if (time - lastFrame < fpsInterval) return;
+            const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+            lastTime = time;
+            lastFrame = time;
+            if (!reducedMotion.matches && !dragging) target.y += delta * 0.085;
+            const changing = Math.abs(target.x - current.x) + Math.abs(target.y - current.y) > 0.0001;
+            if (!dirty && !changing && reducedMotion.matches) return;
+            current.x += (target.x - current.x) * (reducedMotion.matches ? 1 : 0.09);
+            current.y += (target.y - current.y) * (reducedMotion.matches ? 1 : 0.09);
+            root.rotation.x = current.x;
+            root.rotation.y = current.y;
+            renderer.render(scene, camera);
+            dirty = false;
+        }
+
+        resize();
+        root.rotation.set(current.x, current.y, 0);
+        renderer.render(scene, camera);
+        stage.classList.add('is-ready');
+        stage.dataset.state = 'ready';
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+    } else {
+        start();
+    }
 })();
 </script>
 </body>
