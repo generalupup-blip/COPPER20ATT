@@ -1132,9 +1132,49 @@
         @media (prefers-reduced-motion:reduce){
             *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
         }
+    
+
+        /* ===== CAMADA VISUAL SURREAL CENTRALPREMIUM ===== */
+
+/* Camada visual decorativa independente. */
+:root{--surreal-cyan:#55d7ff;--surreal-violet:#a855f7;--surreal-orange:#ff8a3d;--surreal-bg:transparent}
+#cp-surreal-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 20% 20%,rgba(85,215,255,.11),transparent 30%),radial-gradient(circle at 80% 70%,rgba(168,85,247,.10),transparent 32%),radial-gradient(circle at 50% 110%,rgba(255,138,61,.08),transparent 35%)}
+#cp-surreal-fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cp-surreal-nebula{position:absolute;inset:-20%;background:conic-gradient(from 130deg,transparent,rgba(85,215,255,.08),transparent 22%,rgba(168,85,247,.08),transparent 48%,rgba(255,138,61,.06),transparent 70%);filter:blur(36px);animation:cpNebula 24s linear infinite;mix-blend-mode:screen}
+.cp-surreal-glow{position:absolute;width:32vw;height:32vw;min-width:180px;min-height:180px;border-radius:50%;filter:blur(70px);opacity:.2;mix-blend-mode:screen;animation:cpFloat 12s ease-in-out infinite}
+.cp-surreal-glow.a{left:-8vw;top:18vh;background:#55d7ff}.cp-surreal-glow.b{right:-8vw;top:45vh;background:#a855f7;animation-delay:-4s}.cp-surreal-glow.c{left:35vw;bottom:-15vw;background:#ff8a3d;animation-delay:-8s}
+body{position:relative;isolation:isolate}
+#cp-surreal-fx{z-index:-1}
+.store-header,.store-footer{box-shadow:0 0 35px rgba(85,215,255,.08),0 12px 40px rgba(0,0,0,.2)!important}
+.hero-banner,.lab-hero,.rep-card,.pdf-catalog-btn,.promo-button,.quick-link-btn,.tracking-link,.social-btn,.category-card{box-shadow:0 0 0 1px rgba(85,215,255,.04),0 18px 60px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero-banner,.lab-hero{isolation:isolate}
+.hero-banner::before,.lab-hero::before{background-image:linear-gradient(rgba(85,215,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(85,215,255,.05) 1px,transparent 1px),radial-gradient(circle at 50% 50%,rgba(85,215,255,.16),transparent 48%)!important;background-size:42px 42px,42px 42px,100% 100%!important;animation:cpGrid 18s linear infinite}
+.product-item,.promo-card,.cart-item,.favorites-item{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,background .28s!important}
+.product-item:hover,.promo-card:hover,.cart-item:hover,.favorites-item:hover{transform:translateY(-4px) scale(1.012)!important;box-shadow:0 12px 32px rgba(85,215,255,.14),0 0 22px rgba(85,215,255,.07)!important}
+.lab-primary-action,.download-app-btn,.product-add-btn,.cart-checkout-btn,.checkout-submit-btn{position:relative;overflow:hidden;box-shadow:0 0 24px rgba(85,215,255,.18)!important}
+.lab-primary-action::after,.download-app-btn::after,.product-add-btn::after,.cart-checkout-btn::after,.checkout-submit-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.5) 45%,transparent 70%);transform:translateX(-120%);animation:cpSheen 4.5s ease-in-out infinite}
+#cp-surreal-cursor{position:fixed;left:0;top:0;width:18px;height:18px;border:1px solid rgba(85,215,255,.8);border-radius:50%;pointer-events:none;z-index:10001;mix-blend-mode:screen;transform:translate(-50%,-50%);box-shadow:0 0 18px #55d7ff,0 0 42px rgba(168,85,247,.6);display:none}
+@keyframes cpNebula{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes cpGrid{to{background-position:42px 42px,42px 42px,0 0}}
+@keyframes cpFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5vw,-4vh,0) scale(1.18)}}
+@keyframes cpSheen{0%,65%,100%{transform:translateX(-120%)}80%{transform:translateX(120%)}}
+@media (pointer:fine){#cp-surreal-cursor{display:block}}
+@media (max-width:720px){.cp-surreal-glow{opacity:.13;filter:blur(45px)}#cp-surreal-fx{background:radial-gradient(circle at 20% 20%,rgba(85,215,255,.08),transparent 32%),radial-gradient(circle at 80% 70%,rgba(168,85,247,.07),transparent 35%)}}
+@media (prefers-reduced-motion:reduce){#cp-surreal-nebula,.cp-surreal-glow,.hero-banner::before,.lab-hero::before,.lab-primary-action::after,.download-app-btn::after,.product-add-btn::after,.cart-checkout-btn::after,.checkout-submit-btn::after{animation:none!important}}
+
     </style>
 </head>
 <body>
+    <!-- CAMADA VISUAL SURREAL: efeitos decorativos isolados do sistema -->
+    <div id="cp-surreal-fx" aria-hidden="true">
+        <div id="cp-surreal-nebula"></div>
+        <div class="cp-surreal-glow a"></div>
+        <div class="cp-surreal-glow b"></div>
+        <div class="cp-surreal-glow c"></div>
+        <canvas id="cp-surreal-canvas"></canvas>
+    </div>
+    <div id="cp-surreal-cursor" aria-hidden="true"></div>
+
 
     <a class="skip-link" href="#catalogo">Ir direto para o catálogo</a>
 
@@ -6437,5 +6477,18 @@ if ('serviceWorker' in navigator) {
     }
 })();
 </script>
+
+
+    <!-- CAMADA VISUAL SURREAL: animação decorativa independente -->
+    <script>
+(function(){
+'use strict';
+var canvas=document.getElementById('cp-surreal-canvas'),ctx=canvas.getContext('2d'),cursor=document.getElementById('cp-surreal-cursor');
+var dpr=Math.min(devicePixelRatio||1,1.5),w=0,h=0,items=[],dna=[],paused=false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);var n=w<700?34:72;items=Array.from({length:n},function(){return{x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,a:Math.random()*.7+.2,c:Math.random()<.7?'85,215,255':Math.random()<.5?'168,85,247':'255,138,61'}});dna=Array.from({length:w<700?3:6},function(_,i){return{x:Math.random()*w,y:Math.random()*h,scale:.55+Math.random()*1.1,speed:.12+Math.random()*.22,phase:Math.random()*6.28,alpha:.12+Math.random()*.22}})}
+function draw(t){if(!paused){ctx.clearRect(0,0,w,h);items.forEach(function(p){p.y+=p.s;if(p.y>h+10)p.y=-10;ctx.beginPath();ctx.fillStyle='rgba('+p.c+','+p.a+')';ctx.shadowBlur=12;ctx.shadowColor='rgb('+p.c+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});dna.forEach(function(d){d.y+=d.speed;if(d.y>h+260)d.y=-260;var hh=230*d.scale,amp=34*d.scale,turn=t*.0015+d.phase;ctx.save();ctx.globalAlpha=d.alpha;ctx.lineWidth=1.2;for(var i=0;i<18;i++){var y=d.y+i*hh/18;var x1=d.x+Math.sin(turn+i*.55)*amp;var x2=d.x+Math.sin(turn+i*.55+Math.PI)*amp;ctx.strokeStyle=i%2?'rgba(168,85,247,.75)':'rgba(85,215,255,.8)';ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.fillStyle=i%2?'#a855f7':'#55d7ff';ctx.shadowBlur=14;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(x1,y,2.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x2,y,2.2,0,Math.PI*2);ctx.fill()}ctx.restore()});ctx.shadowBlur=0}requestAnimationFrame(draw)}
+addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',function(){paused=document.hidden});addEventListener('mousemove',function(e){if(cursor){cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'}} ,{passive:true});resize();requestAnimationFrame(draw);
+})();
+    </script>
 </body>
 </html>
