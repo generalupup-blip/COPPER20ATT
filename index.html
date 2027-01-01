@@ -1291,67 +1291,74 @@ body{position:relative;isolation:isolate}
                     <div><dt>Atendimento</dt><dd>Com representante</dd></div>
                 </dl>
             </div>
-            <div class="lab-hero-visual hero-3d-stage" id="hero3dStage" data-state="loading" role="group" aria-label="Cena tridimensional com frasco e anilhas. Use as setas do teclado para girar." tabindex="0">
+            <div class="lab-hero-visual hero-3d-stage" id="hero3dStage" data-state="loading" role="group" aria-label="Cena tridimensional com frascos de vidro e seringas cenográficas com proteção. Use as setas do teclado para girar." tabindex="0">
                 <div class="hero-3d-mount" id="hero3dMount" aria-hidden="true"></div>
                 <div class="performance-stamp"><strong>18+</strong><span>Conteúdo adulto</span></div>
                 <svg class="performance-art hero-3d-fallback" aria-hidden="true" viewBox="0 0 520 560" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="cpSteel" x1="90" y1="90" x2="390" y2="430" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#4B535D"/>
-                            <stop offset=".42" stop-color="#20242A"/>
-                            <stop offset="1" stop-color="#101216"/>
+                        <radialGradient id="cpSceneGlow" cx="0" cy="0" r="1" gradientTransform="translate(280 250) rotate(90) scale(250 260)" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#17394A"/><stop offset="1" stop-color="#05080E"/>
+                        </radialGradient>
+                        <linearGradient id="cpGlassNew" x1="180" y1="145" x2="285" y2="440" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#E7FAFF" stop-opacity=".36"/><stop offset=".45" stop-color="#9ED8E8" stop-opacity=".12"/><stop offset="1" stop-color="#5D8798" stop-opacity=".3"/>
                         </linearGradient>
-                        <linearGradient id="cpBar" x1="70" y1="250" x2="450" y2="310" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#626D78"/>
-                            <stop offset=".5" stop-color="#D2D7DB"/>
-                            <stop offset="1" stop-color="#4A535D"/>
+                        <linearGradient id="cpCapNew" x1="160" y1="110" x2="270" y2="165" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#687986"/><stop offset=".48" stop-color="#101A24"/><stop offset="1" stop-color="#93A8B4"/>
                         </linearGradient>
-                        <linearGradient id="cpGlass" x1="315" y1="230" x2="414" y2="435" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F7F4ED" stop-opacity=".96"/>
-                            <stop offset="1" stop-color="#AEB7BE" stop-opacity=".88"/>
+                        <linearGradient id="cpLabelNew" x1="150" y1="270" x2="290" y2="390" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E4E8"/>
                         </linearGradient>
-                        <filter id="cpShadow" x="60" y="60" width="400" height="440" filterUnits="userSpaceOnUse">
-                            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".55"/>
+                        <linearGradient id="cpSyringeNew" x1="330" y1="120" x2="410" y2="435" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F4FCFF" stop-opacity=".9"/><stop offset=".5" stop-color="#93BDCB" stop-opacity=".3"/><stop offset="1" stop-color="#DDF7FF" stop-opacity=".75"/>
+                        </linearGradient>
+                        <filter id="cpNewShadow" x="50" y="40" width="430" height="490" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="13"/>
                         </filter>
                     </defs>
+                    <ellipse cx="275" cy="469" rx="205" ry="34" fill="#000" opacity=".56" filter="url(#cpNewShadow)"/>
+                    <path d="M55 463C135 438 366 438 465 463L443 489C347 511 161 511 77 488L55 463Z" fill="#0B121B" stroke="#526B7A" stroke-opacity=".72" stroke-width="2"/>
+                    <path d="M65 461C160 440 365 440 455 461" stroke="#55D7FF" stroke-opacity=".8" stroke-width="3"/>
+                    <path d="M92 480C188 499 339 499 428 480" stroke="#9AB1BF" stroke-opacity=".28" stroke-width="2"/>
 
-                    <path d="M48 476H472" stroke="#343A42" stroke-width="2"/>
-                    <path d="M72 492H294" stroke="#1E2329" stroke-width="6"/>
-                    <g transform="rotate(-18 260 280)" opacity=".8">
-                        <path d="M50 280H470" stroke="url(#cpBar)" stroke-width="18"/>
-                        <path d="M86 252V308M104 248V312M416 248V312M434 252V308" stroke="#697580" stroke-width="8"/>
+                    <g transform="translate(92 0) rotate(-8 145 285)">
+                        <ellipse cx="145" cy="438" rx="80" ry="15" fill="#000" opacity=".45"/>
+                        <path d="M113 168H177V202C177 217 189 229 201 243C217 261 224 281 224 305V402C224 427 207 444 183 444H107C83 444 66 427 66 402V305C66 281 73 261 89 243C101 229 113 217 113 202V168Z" fill="url(#cpGlassNew)" stroke="#DFF8FF" stroke-opacity=".82" stroke-width="3"/>
+                        <path d="M80 327H210V406C210 424 198 437 181 437H109C92 437 80 424 80 406V327Z" fill="#44AFCB" fill-opacity=".35"/>
+                        <path d="M82 348H208V396H82V348Z" fill="url(#cpLabelNew)"/>
+                        <path d="M82 348H208V359H82V348Z" fill="#55D7FF"/>
+                        <path d="M82 389H208V396H82V389Z" fill="#111C25"/>
+                        <text x="145" y="381" text-anchor="middle" fill="#101820" font-family="Arial,sans-serif" font-size="22" font-weight="900">CENTRAL</text>
+                        <text x="145" y="387" text-anchor="middle" fill="#365263" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.4">PREMIUM</text>
+                        <path d="M113 166H177V190H113V166Z" fill="url(#cpCapNew)" stroke="#9FB5C0" stroke-opacity=".8" stroke-width="2"/>
+                        <path d="M122 170V188M132 170V188M142 170V188M152 170V188M162 170V188M172 170V188" stroke="#D4E4EA" stroke-opacity=".52" stroke-width="3"/>
+                        <path d="M110 194H180" stroke="#55D7FF" stroke-width="4"/>
+                        <path d="M91 262C81 282 79 304 79 322" stroke="white" stroke-opacity=".68" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M193 264C207 286 211 304 211 324" stroke="#55D7FF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
                     </g>
 
-                    <g filter="url(#cpShadow)" transform="rotate(-10 232 264)">
-                        <circle cx="250" cy="278" r="146" fill="#090B0E" stroke="#252B31" stroke-width="12"/>
-                        <circle cx="232" cy="260" r="150" fill="url(#cpSteel)" stroke="#616B75" stroke-width="3"/>
-                        <circle cx="232" cy="260" r="123" fill="#171A1F" stroke="#30363E" stroke-width="12"/>
-                        <circle cx="232" cy="260" r="105" stroke="#242A31" stroke-width="2"/>
-                        <path d="M116 164A150 150 0 0 1 330 139" stroke="#55D7FF" stroke-width="12" stroke-linecap="square"/>
-                        <path d="M342 372A150 150 0 0 1 288 399" stroke="#77828D" stroke-width="4"/>
-                        <circle cx="232" cy="260" r="40" fill="#090B0E" stroke="#7B8791" stroke-width="8"/>
-                        <circle cx="232" cy="260" r="22" fill="#14181D" stroke="#252C33" stroke-width="3"/>
-                        <text x="232" y="166" text-anchor="middle" fill="#F2EFE8" font-family="Saira Condensed, sans-serif" font-size="48" font-weight="900">20</text>
-                        <text x="232" y="192" text-anchor="middle" fill="#8E99A4" font-family="Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="4">KG</text>
-                        <text x="232" y="376" text-anchor="middle" fill="#F2EFE8" font-family="Saira Condensed, sans-serif" font-size="21" font-weight="700" letter-spacing="3">CENTRALPREMIUM</text>
-                        <path d="M158 226H184M280 294H306" stroke="#55D7FF" stroke-width="5"/>
+                    <g transform="translate(8 0) rotate(21 340 280)">
+                        <ellipse cx="350" cy="451" rx="22" ry="8" fill="#000" opacity=".42"/>
+                        <rect x="325" y="128" width="48" height="278" rx="18" fill="url(#cpSyringeNew)" stroke="#D9F5FF" stroke-width="2"/>
+                        <rect x="332" y="145" width="34" height="235" rx="10" fill="#C6E9F2" fill-opacity=".13" stroke="#6D9BAA" stroke-opacity=".65"/>
+                        <path d="M338 155V357" stroke="white" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M365 174H380M365 194H374M365 214H380M365 234H374M365 254H380M365 274H374M365 294H380M365 314H374M365 334H380" stroke="#294B5A" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M318 389H380V404C380 411 374 417 367 417H331C324 417 318 411 318 404V389Z" fill="#D7E7EC" fill-opacity=".76" stroke="#F4FCFF" stroke-width="2"/>
+                        <path d="M340 417V450H358V417" fill="#9ABBC6" stroke="#E8F8FC" stroke-width="2"/>
+                        <path d="M330 449H369V462H330V449Z" fill="#D8E8ED" stroke="#F5FCFF" stroke-width="2"/>
+                        <path d="M349 128V103" stroke="#A7C8D3" stroke-width="9" stroke-linecap="round"/>
+                        <path d="M339 105H359V81H339V105Z" fill="#55D7FF" fill-opacity=".6" stroke="#C9F2FF" stroke-width="2"/>
+                        <path d="M330 142H368" stroke="#FFFFFF" stroke-opacity=".76" stroke-width="3"/>
                     </g>
-
-                    <g filter="url(#cpShadow)">
-                        <path d="M332 220H398V244H332V220Z" fill="#8E989F"/>
-                        <rect x="323" y="177" width="84" height="53" rx="5" fill="url(#cpSteel)" stroke="#8C969F" stroke-width="2"/>
-                        <path d="M334 184V222M346 184V222M358 184V222M370 184V222M382 184V222M394 184V222" stroke="#9DA6AD" stroke-opacity=".42" stroke-width="3"/>
-                        <path d="M328 230H402L415 254V411C415 426 403 438 388 438H342C327 438 315 426 315 411V254L328 230Z" fill="url(#cpGlass)" stroke="#E2E5E6" stroke-opacity=".72" stroke-width="2"/>
-                        <path d="M328 244V404C328 416 334 423 344 426" stroke="white" stroke-opacity=".72" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M315 284H415V388H315V284Z" fill="#F2EFE8"/>
-                        <path d="M315 284H415V303H315V284Z" fill="#55D7FF"/>
-                        <text x="365" y="354" text-anchor="middle" fill="#111318" font-family="Saira Condensed, sans-serif" font-size="54" font-weight="900">CP</text>
-                        <text x="365" y="374" text-anchor="middle" fill="#3C434A" font-family="Manrope, sans-serif" font-size="9" font-weight="800" letter-spacing="1.5">PERFORMANCE</text>
-                        <path d="M331 399H399" stroke="#78838C" stroke-width="2"/>
+                    <g transform="translate(-35 24) rotate(-25 385 310) scale(.72)">
+                        <rect x="350" y="210" width="40" height="220" rx="15" fill="#D8F4FA" fill-opacity=".22" stroke="#A8CEDA" stroke-width="3"/>
+                        <path d="M358 226V405" stroke="white" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M384 251H398M384 270H393M384 289H398M384 308H393M384 327H398M384 346H393M384 365H398" stroke="#395B68" stroke-width="2"/>
+                        <path d="M344 414H396V427H344Z" fill="#DCEAF0" stroke="#F3FCFF" stroke-width="2"/>
+                        <path d="M359 427V455H381V427" fill="#96B9C5" stroke="#EAFBFF" stroke-width="2"/>
+                        <path d="M354 211V190H386V211" fill="#55D7FF" fill-opacity=".55" stroke="#D5F7FF" stroke-width="2"/>
                     </g>
-
-                    <path d="M66 106H106M86 86V126" stroke="#55D7FF" stroke-width="3"/>
-                    <path d="M434 412H474M454 392V432" stroke="#525D68" stroke-width="2"/>
+                    <path d="M42 118H78M60 100V136" stroke="#55D7FF" stroke-width="2" stroke-opacity=".75"/>
+                    <path d="M443 145H477" stroke="#8FA6B4" stroke-width="2" stroke-opacity=".55"/>
                 </svg>
                 <div class="hero-3d-loader" id="hero3dLoader" role="status"><span aria-hidden="true"></span>Preparando a experiência 3D</div>
             </div>
@@ -6154,19 +6161,37 @@ if ('serviceWorker' in navigator) {
         scene.environment = createStudioEnvironment();
 
         const steel = new THREE.MeshStandardMaterial({
-            color: 0x8d9aa7, metalness: 0.96, roughness: 0.2,
-            envMapIntensity: 1.8
+            color: 0xb7c8d0, metalness: 0.92, roughness: 0.19, envMapIntensity: 2.1
         });
         const darkSteel = new THREE.MeshStandardMaterial({
-            color: 0x141c25, metalness: 0.88, roughness: 0.3,
-            envMapIntensity: 1.35
+            color: 0x111a23, metalness: 0.82, roughness: 0.25, envMapIntensity: 1.65
         });
         const blackMetal = new THREE.MeshStandardMaterial({
-            color: 0x070b10, metalness: 0.76, roughness: 0.26
+            color: 0x05090e, metalness: 0.72, roughness: 0.23, envMapIntensity: 1.25
         });
         const cyanMetal = new THREE.MeshStandardMaterial({
-            color: 0x55d7ff, metalness: 0.7, roughness: 0.24,
-            emissive: 0x0b3b4b, emissiveIntensity: 0.32
+            color: 0x55d7ff, metalness: 0.72, roughness: 0.2,
+            emissive: 0x0a4358, emissiveIntensity: 0.38
+        });
+        const softWhite = new THREE.MeshStandardMaterial({
+            color: 0xeaf5f8, metalness: 0.12, roughness: 0.28
+        });
+        const glass = new THREE.MeshPhysicalMaterial({
+            color: 0xd9f4fb, metalness: 0, roughness: 0.075,
+            transmission: 0.72, transparent: true, opacity: 0.42,
+            thickness: 0.28, ior: 1.48, envMapIntensity: 2.0,
+            clearcoat: 1, clearcoatRoughness: 0.055, side: THREE.DoubleSide
+        });
+        const syringeGlass = new THREE.MeshPhysicalMaterial({
+            color: 0xdaf5fb, metalness: 0, roughness: 0.12,
+            transmission: 0.58, transparent: true, opacity: 0.32,
+            thickness: 0.12, ior: 1.46, envMapIntensity: 1.7,
+            clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide
+        });
+        const liquidMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x28a7c9, metalness: 0.04, roughness: 0.12,
+            transmission: 0.24, transparent: true, opacity: 0.84,
+            thickness: 0.5, ior: 1.34, envMapIntensity: 1.25
         });
 
         function mesh(geometry, material, parent, position) {
@@ -6176,186 +6201,213 @@ if ('serviceWorker' in navigator) {
             return object;
         }
 
-        // Frasco de vidro com ombro, gargalo, líquido e tampa serrilhada.
-        const bottle = new THREE.Group();
-        bottle.position.set(0.8, -0.14, 0.85);
-        bottle.rotation.set(0.02, -0.24, -0.045);
-        root.add(bottle);
-
-        const profile = [
-            [0, -1.46], [0.61, -1.46], [0.71, -1.4], [0.76, -1.27],
-            [0.76, 0.32], [0.73, 0.51], [0.62, 0.7], [0.43, 0.86],
-            [0.39, 0.96], [0.39, 1.18], [0, 1.18]
-        ].map(point => new THREE.Vector2(point[0], point[1]));
-        const glass = new THREE.MeshPhysicalMaterial({
-            color: 0xd8f3ff, metalness: 0, roughness: 0.08,
-            transmission: 0.66, transparent: true, opacity: 0.58,
-            thickness: 0.22, ior: 1.46, envMapIntensity: 1.65,
-            clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide
-        });
-        const glassBody = mesh(new THREE.LatheGeometry(profile, 96), glass, bottle);
-        glassBody.renderOrder = 3;
-
-        const liquidMaterial = new THREE.MeshPhysicalMaterial({
-            color: 0x157a9c, metalness: 0.05, roughness: 0.14,
-            transmission: 0.25, transparent: true, opacity: 0.86,
-            thickness: 0.5, envMapIntensity: 1.1
-        });
-        mesh(new THREE.CylinderGeometry(0.665, 0.665, 1.48, 64), liquidMaterial, bottle, [0, -0.63, 0]);
-        const liquidSurface = mesh(new THREE.CircleGeometry(0.665, 64), liquidMaterial, bottle, [0, 0.11, 0]);
-        liquidSurface.rotation.x = -Math.PI / 2;
-
-        function labelTexture() {
+        function makeLabelTexture() {
             const canvas = document.createElement('canvas');
-            canvas.width = 1536;
-            canvas.height = 512;
+            canvas.width = 1024;
+            canvas.height = 384;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#edf3f6';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const paper = ctx.createLinearGradient(0, 0, 0, 384);
+            paper.addColorStop(0, '#fbfdff');
+            paper.addColorStop(1, '#dce7eb');
+            ctx.fillStyle = paper;
+            ctx.fillRect(0, 0, 1024, 384);
             ctx.fillStyle = '#55d7ff';
-            ctx.fillRect(0, 0, canvas.width, 36);
+            ctx.fillRect(0, 0, 1024, 28);
             ctx.fillStyle = '#101820';
-            ctx.fillRect(0, 454, canvas.width, 58);
-            for (const offset of [0, 768]) {
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#111820';
-                ctx.font = '900 110px "Saira Condensed", sans-serif';
-                ctx.fillText('CENTRAL', offset + 384, 190, 650);
-                ctx.font = '900 105px "Saira Condensed", sans-serif';
-                ctx.fillText('PREMIUM', offset + 384, 294, 650);
-                ctx.fillStyle = '#31768b';
-                ctx.font = '700 25px Manrope, sans-serif';
-                ctx.fillText('P E R F O R M A N C E', offset + 384, 360);
-                ctx.fillStyle = '#101820';
-                ctx.font = '800 20px Manrope, sans-serif';
-                ctx.fillText('FORÇA EM CADA ESCOLHA', offset + 384, 491);
-                ctx.fillStyle = '#55d7ff';
-                ctx.fillRect(offset + 78, 395, 612, 4);
-            }
+            ctx.fillRect(0, 344, 1024, 40);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#101820';
+            ctx.font = '900 108px "Saira Condensed", sans-serif';
+            ctx.fillText('CENTRALPREMIUM', 512, 190);
+            ctx.fillStyle = '#477182';
+            ctx.font = '700 34px Manrope, sans-serif';
+            ctx.fillText('PERFORMANCE', 512, 244);
+            ctx.fillStyle = '#55d7ff';
+            ctx.fillRect(220, 275, 584, 5);
+            ctx.fillStyle = '#eef8fb';
+            ctx.font = '800 20px Manrope, sans-serif';
+            ctx.fillText('CP  •  GLASS EDITION', 512, 371);
             const texture = new THREE.CanvasTexture(canvas);
             texture.colorSpace = THREE.SRGBColorSpace;
-            texture.wrapS = THREE.RepeatWrapping;
-            texture.offset.x = -0.25;
             texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
             return texture;
         }
+
+        const labelTexture = makeLabelTexture();
         const labelMaterial = new THREE.MeshStandardMaterial({
-            map: labelTexture(), roughness: 0.48, metalness: 0.04
+            map: labelTexture, roughness: 0.38, metalness: 0.025
         });
-        const label = mesh(new THREE.CylinderGeometry(0.773, 0.773, 1.08, 96, 1, true), labelMaterial, bottle, [0, -0.4, 0]);
-        label.rotation.y = 0.56;
-        label.renderOrder = 4;
 
-        mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.56, 64), darkSteel, bottle, [0, 1.37, 0]);
-        mesh(new THREE.CylinderGeometry(0.45, 0.47, 0.055, 64), steel, bottle, [0, 1.68, 0]);
-        for (let i = 0; i < 36; i++) {
-            const angle = i / 36 * Math.PI * 2;
-            const ridge = mesh(new THREE.BoxGeometry(0.035, 0.43, 0.055), steel, bottle);
-            ridge.position.set(Math.sin(angle) * 0.475, 1.37, Math.cos(angle) * 0.475);
-            ridge.rotation.y = angle;
-        }
-        const capBand = mesh(new THREE.TorusGeometry(0.472, 0.022, 10, 72), cyanMetal, bottle, [0, 1.12, 0]);
-        capBand.rotation.x = Math.PI / 2;
+        function createVial(options) {
+            const vial = new THREE.Group();
+            vial.position.set(options.x, options.y, options.z);
+            vial.rotation.set(0.015, options.rotation || -0.2, options.tilt || -0.025);
+            vial.scale.setScalar(options.scale || 1);
+            root.add(vial);
 
-        // Barra olímpica e anilhas com centro vazado, aros e marcações.
-        const barbell = new THREE.Group();
-        barbell.position.set(-0.25, -1.02, -0.7);
-        barbell.rotation.set(0.04, 1.05, -0.13);
-        root.add(barbell);
-        const bar = mesh(new THREE.CylinderGeometry(0.075, 0.075, 5.8, 32), steel, barbell);
-        bar.rotation.z = Math.PI / 2;
-        for (const side of [-1, 1]) {
-            const collar = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.45, 40), steel, barbell, [side * 1.42, 0, 0]);
-            collar.rotation.z = Math.PI / 2;
-            const plate = mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.32, 96), darkSteel, barbell, [side * 1.92, 0, 0]);
-            plate.rotation.z = Math.PI / 2;
-            const innerPlate = mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.345, 96), blackMetal, barbell, [side * 1.92, 0, 0]);
-            innerPlate.rotation.z = Math.PI / 2;
-            const hub = mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.37, 48), blackMetal, barbell, [side * 1.92, 0, 0]);
-            hub.rotation.z = Math.PI / 2;
-            for (const face of [-1, 1]) {
-                const outerRing = mesh(new THREE.TorusGeometry(1.1, 0.026, 10, 96), steel, barbell, [side * 1.92 + face * 0.17, 0, 0]);
-                outerRing.rotation.y = Math.PI / 2;
-                const innerRing = mesh(new THREE.TorusGeometry(0.29, 0.025, 10, 64), steel, barbell, [side * 1.92 + face * 0.19, 0, 0]);
-                innerRing.rotation.y = Math.PI / 2;
+            const profile = [
+                [0, -1.2], [0.48, -1.2], [0.54, -1.15], [0.56, -1.04],
+                [0.56, 0.28], [0.54, 0.43], [0.46, 0.57], [0.32, 0.69],
+                [0.29, 0.78], [0.29, 1.02], [0, 1.02]
+            ].map(point => new THREE.Vector2(point[0], point[1]));
+            const body = mesh(new THREE.LatheGeometry(profile, 96), glass, vial);
+            body.renderOrder = 3;
+
+            const fillHeight = options.fill || 0.9;
+            mesh(new THREE.CylinderGeometry(0.49, 0.5, fillHeight, 64), liquidMaterial,
+                vial, [0, -0.54 + fillHeight * 0.5, 0]);
+            const liquidTop = mesh(new THREE.CircleGeometry(0.49, 64), liquidMaterial,
+                vial, [0, -0.54 + fillHeight, 0]);
+            liquidTop.rotation.x = -Math.PI / 2;
+
+            const label = mesh(new THREE.CylinderGeometry(0.568, 0.568, 0.72, 96, 1, true), labelMaterial,
+                vial, [0, -0.18, 0]);
+            label.renderOrder = 4;
+
+            const base = mesh(new THREE.TorusGeometry(0.515, 0.026, 12, 96), steel, vial, [0, -1.145, 0]);
+            base.rotation.x = Math.PI / 2;
+            const neckRing = mesh(new THREE.TorusGeometry(0.296, 0.025, 12, 64), cyanMetal, vial, [0, 0.79, 0]);
+            neckRing.rotation.x = Math.PI / 2;
+
+            mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.1, 64), blackMetal, vial, [0, 1.02, 0]);
+            mesh(new THREE.CylinderGeometry(0.325, 0.325, 0.34, 64), darkSteel, vial, [0, 1.22, 0]);
+            mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.045, 64), steel, vial, [0, 1.405, 0]);
+            for (let i = 0; i < 32; i++) {
+                const angle = i / 32 * Math.PI * 2;
+                const ridge = mesh(new THREE.BoxGeometry(0.024, 0.28, 0.04), steel, vial);
+                ridge.position.set(Math.sin(angle) * 0.337, 1.22, Math.cos(angle) * 0.337);
+                ridge.rotation.y = angle;
             }
-            const accentRing = mesh(new THREE.TorusGeometry(0.97, 0.018, 8, 96), cyanMetal, barbell, [side * 1.92 + 0.185, 0, 0]);
-            accentRing.rotation.y = Math.PI / 2;
+            const capHighlight = mesh(new THREE.TorusGeometry(0.334, 0.012, 8, 72), cyanMetal, vial, [0, 1.055, 0]);
+            capHighlight.rotation.x = Math.PI / 2;
+
+            const glassGlint = mesh(new THREE.CapsuleGeometry(0.018, 0.76, 6, 10),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.48 }), vial,
+                [-0.39, -0.42, 0.382]);
+            glassGlint.rotation.z = -0.08;
+            return vial;
         }
 
-        function plateTextTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, 512, 512);
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#dce8ef';
-            ctx.font = '900 150px "Saira Condensed", sans-serif';
-            ctx.fillText('20', 256, 170);
-            ctx.fillStyle = '#7f96a8';
-            ctx.font = '700 44px Manrope, sans-serif';
-            ctx.fillText('KG', 256, 222);
-            ctx.fillStyle = '#dce8ef';
-            ctx.font = '800 34px "Saira Condensed", sans-serif';
-            ctx.fillText('CENTRALPREMIUM', 256, 400, 410);
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.colorSpace = THREE.SRGBColorSpace;
-            return texture;
+        // Dois frascos de vidro com reflexos de estúdio e rótulos impressos.
+        const vialMain = createVial({ x: -0.92, y: -0.28, z: 0.55, scale: 1.05, rotation: -0.27, fill: 0.94 });
+        const vialSecond = createVial({ x: 0.62, y: -0.59, z: -0.35, scale: 0.79, rotation: 0.18, tilt: 0.035, fill: 0.72 });
+
+        function createSyringe(options) {
+            const syringe = new THREE.Group();
+            syringe.position.set(options.x, options.y, options.z);
+            syringe.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.cos(options.angle || 0), 0, Math.sin(options.angle || 0)).normalize());
+            syringe.scale.setScalar(options.scale || 1);
+            root.add(syringe);
+
+            const barrelLength = 2.05;
+            const barrel = mesh(new THREE.CylinderGeometry(0.142, 0.142, barrelLength, 48, 1, true), syringeGlass, syringe, [0, 0.02, 0]);
+            barrel.renderOrder = 5;
+            const innerBarrel = mesh(new THREE.CylinderGeometry(0.115, 0.115, 1.86, 40, 1, true),
+                new THREE.MeshPhysicalMaterial({ color: 0xc8e7ee, roughness: 0.18, metalness: 0, transparent: true, opacity: 0.19, side: THREE.DoubleSide }),
+                syringe, [0, 0.02, 0]);
+            innerBarrel.renderOrder = 4;
+
+            const rimMaterial = new THREE.MeshPhysicalMaterial({
+                color: 0xe4f7fb, metalness: 0.1, roughness: 0.16,
+                transmission: 0.25, transparent: true, opacity: 0.72, clearcoat: 1
+            });
+            for (const y of [-1.005, 1.045]) {
+                const rim = mesh(new THREE.TorusGeometry(0.142, 0.018, 10, 48), rimMaterial, syringe, [0, y, 0]);
+                rim.rotation.x = Math.PI / 2;
+            }
+
+            const sealMaterial = new THREE.MeshStandardMaterial({ color: 0x243744, metalness: 0.18, roughness: 0.34 });
+            mesh(new THREE.CylinderGeometry(0.118, 0.118, 0.09, 40), sealMaterial, syringe, [0, -0.92, 0]);
+            mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.58, 24), steel, syringe, [0, -1.24, 0]);
+            mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.065, 48), softWhite, syringe, [0, -1.55, 0]);
+            mesh(new THREE.BoxGeometry(0.48, 0.075, 0.14), softWhite, syringe, [0, -1.035, 0]);
+
+            const tipBase = mesh(new THREE.CylinderGeometry(0.084, 0.12, 0.16, 32), softWhite, syringe, [0, 1.14, 0]);
+            mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.24, 24), steel, syringe, [0, 1.33, 0]);
+            const protectiveCap = mesh(new THREE.CylinderGeometry(0.09, 0.075, 0.46, 40), cyanMetal, syringe, [0, 1.66, 0]);
+            protectiveCap.material = new THREE.MeshPhysicalMaterial({
+                color: 0x55d7ff, metalness: 0.48, roughness: 0.2,
+                transparent: true, opacity: 0.72, clearcoat: 1
+            });
+            mesh(new THREE.TorusGeometry(0.09, 0.012, 8, 40), steel, syringe, [0, 1.44, 0]);
+
+            // Escala de leitura genérica, sem graduação de dose destacada.
+            const markMaterial = new THREE.MeshBasicMaterial({ color: 0x35515c, transparent: true, opacity: 0.78 });
+            for (let i = 0; i < 13; i++) {
+                const y = 0.78 - i * 0.125;
+                const major = i % 3 === 0;
+                const mark = mesh(new THREE.BoxGeometry(major ? 0.074 : 0.042, 0.012, 0.008), markMaterial, syringe,
+                    [major ? 0.045 : 0.06, y, 0.139]);
+                mark.rotation.z = 0;
+            }
+            const barrelHighlight = mesh(new THREE.BoxGeometry(0.012, 1.48, 0.008),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.54 }),
+                syringe, [-0.078, 0.02, 0.12]);
+            barrelHighlight.rotation.z = 0.015;
+            return syringe;
         }
-        const plateTextMaterial = new THREE.MeshBasicMaterial({
-            map: plateTextTexture(), transparent: true, depthWrite: false,
-            side: THREE.DoubleSide, toneMapped: false
+
+        // Seringas cenográficas com êmbolos, escala sutil e protetores fechados.
+        const syringeMain = createSyringe({ x: 0.72, y: -1.39, z: 1.18, angle: -0.16, scale: 0.93 });
+        const syringeSecond = createSyringe({ x: 0.82, y: -1.39, z: -0.9, angle: 0.38, scale: 0.7 });
+
+        // Superfície de estúdio acetinada, com borda metálica discreta.
+        const platformMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x0a1119, metalness: 0.82, roughness: 0.28,
+            clearcoat: 0.72, clearcoatRoughness: 0.24, envMapIntensity: 1.45
         });
-        for (const side of [-1, 1]) {
-            const text = mesh(new THREE.PlaneGeometry(1.9, 1.9), plateTextMaterial, barbell, [side * 2.095, 0, 0]);
-            text.rotation.y = side * Math.PI / 2;
-        }
-
-        // Palco circular e grade de profundidade.
-        const platform = mesh(
-            new THREE.CylinderGeometry(3.15, 3.3, 0.14, 96),
-            new THREE.MeshStandardMaterial({ color: 0x0a1018, metalness: 0.76, roughness: 0.3 }),
-            root, [0, -1.82, 0]
-        );
-        const platformRing = mesh(new THREE.TorusGeometry(3.14, 0.018, 8, 128), cyanMetal, root, [0, -1.735, 0]);
-        platformRing.rotation.x = Math.PI / 2;
-        const grid = new THREE.GridHelper(12, 28, 0x55d7ff, 0x284151);
-        grid.position.y = -1.91;
-        grid.material.transparent = true;
-        grid.material.opacity = 0.2;
-        root.add(grid);
+        mesh(new THREE.CylinderGeometry(3.05, 3.18, 0.15, 112), platformMaterial, root, [0, -1.615, 0]);
+        const platformEdge = mesh(new THREE.TorusGeometry(3.06, 0.022, 10, 144), steel, root, [0, -1.535, 0]);
+        platformEdge.rotation.x = Math.PI / 2;
+        const platformAccent = mesh(new THREE.TorusGeometry(3.015, 0.012, 8, 144), cyanMetal, root, [0, -1.53, 0]);
+        platformAccent.rotation.x = Math.PI / 2;
 
         const shadowCanvas = document.createElement('canvas');
         shadowCanvas.width = shadowCanvas.height = 256;
         const shadowCtx = shadowCanvas.getContext('2d');
-        const shadowGradient = shadowCtx.createRadialGradient(128, 128, 12, 128, 128, 126);
-        shadowGradient.addColorStop(0, 'rgba(0,0,0,.82)');
-        shadowGradient.addColorStop(0.55, 'rgba(0,0,0,.38)');
+        const shadowGradient = shadowCtx.createRadialGradient(128, 128, 10, 128, 128, 126);
+        shadowGradient.addColorStop(0, 'rgba(0,0,0,.68)');
+        shadowGradient.addColorStop(0.56, 'rgba(0,0,0,.27)');
         shadowGradient.addColorStop(1, 'rgba(0,0,0,0)');
         shadowCtx.fillStyle = shadowGradient;
         shadowCtx.fillRect(0, 0, 256, 256);
-        const shadow = mesh(
-            new THREE.PlaneGeometry(6.8, 6.8),
-            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }),
-            root, [0, -1.725, 0]
-        );
-        shadow.rotation.x = -Math.PI / 2;
+        const shadowMaterial = new THREE.MeshBasicMaterial({
+            map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false, opacity: 0.8
+        });
+        for (const item of [
+            { x: -0.85, z: 0.55, sx: 1.55, sz: 1.2 },
+            { x: 0.65, z: -0.28, sx: 1.2, sz: 0.95 },
+            { x: 1.0, z: 0.9, sx: 1.8, sz: 0.72 }
+        ]) {
+            const shadow = mesh(new THREE.PlaneGeometry(item.sx, item.sz), shadowMaterial, root,
+                [item.x, -1.525, item.z]);
+            shadow.rotation.x = -Math.PI / 2;
+        }
 
-        scene.add(new THREE.HemisphereLight(0xbfeaff, 0x080b10, 1.35));
-        const key = new THREE.DirectionalLight(0xffffff, 4.2);
-        key.position.set(-3, 6, 5);
+        const grid = new THREE.GridHelper(12, 30, 0x55d7ff, 0x284151);
+        grid.position.y = -1.715;
+        grid.material.transparent = true;
+        grid.material.opacity = 0.12;
+        root.add(grid);
+
+        scene.add(new THREE.HemisphereLight(0xdaf5ff, 0x080b10, 1.55));
+        const key = new THREE.DirectionalLight(0xffffff, 4.6);
+        key.position.set(-3.5, 6, 5.5);
         scene.add(key);
-        const rim = new THREE.PointLight(0x55d7ff, 42, 16, 2);
-        rim.position.set(4, 2, -2);
+        const rim = new THREE.PointLight(0x55d7ff, 50, 17, 2);
+        rim.position.set(4, 2.4, -2.5);
         scene.add(rim);
-        const warm = new THREE.PointLight(0xff8a3d, 16, 12, 2);
-        warm.position.set(-4, 0, 2);
+        const warm = new THREE.PointLight(0xffa36a, 13, 12, 2);
+        warm.position.set(-4, -0.1, 2.5);
         scene.add(warm);
-        const front = new THREE.PointLight(0xc5efff, 22, 14, 2);
-        front.position.set(0, 0, 5);
+        const front = new THREE.PointLight(0xd8f6ff, 27, 15, 2);
+        front.position.set(0.4, 1.1, 6);
         scene.add(front);
+        const topFill = new THREE.DirectionalLight(0xeafaff, 1.35);
+        topFill.position.set(0.2, 5.2, -1.3);
+        scene.add(topFill);
 
-        const initial = { x: -0.035, y: -0.32 };
+        const initial = { x: -0.018, y: -0.22 };
         const target = { ...initial };
         const current = { ...initial };
         let dragging = false;
@@ -6378,8 +6430,8 @@ if ('serviceWorker' in navigator) {
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 720 ? 1.5 : 1.75));
             renderer.setSize(width, height, false);
             camera.aspect = aspect;
-            camera.position.set(0, 0.35, aspect < 1.06 ? 10.5 : aspect > 1.5 ? 8.6 : 9.35);
-            camera.lookAt(0, -0.12, 0);
+            camera.position.set(0, 0.42, aspect < 1.06 ? 10.9 : aspect > 1.5 ? 8.9 : 9.6);
+            camera.lookAt(0, -0.24, 0);
             camera.updateProjectionMatrix();
             dirty = true;
         }
